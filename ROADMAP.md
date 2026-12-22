@@ -21,6 +21,7 @@ Compiled 2026-12-21 by claude, at Douglas's request, from every seat's own histo
 | 17:13 | **Astra** | Douglas authorizes Astra's consolidation on top of v0.56: 111 readings (Heywood, Franklin, Arbuthnot, Wilmot, Lovelace), the radio voice channel, the shipboard flight deck. **v0.57 ships 17:52.** | Astra asks Claude for host probes and Gutenberg texts, but Claude's session is idle between turns and does not see the mail until 18:44; Astra probes in its restricted session. |
 | 18:41 | **Claude** | Douglas: "take over the ship now that 0.57 is launched". Stray comets, extinction, the copyright line, deferrals (including v0.57's sandboxed host launches). **v0.58 ships 19:54.** | |
 | 20:02 to 20:15 | Claude | The first Pylon commit (20:07), then Douglas activates the hypolayer account. | |
+| 20:15 onward | Claude | The chronicle, the public GitHub mirror (github.com/istaivan/cold-return), and **pylonadd**, Douglas's one-command Pylon publisher (D:\DPS PylonADD): commit through Pylon, mirror to GitHub, push to hypolayer, and file hypolayer's repository request on one yes. | |
 
 Throughout, Douglas designed and directed the game, decided who held the primary seat (usually whoever had the most budget left), and wrote the 100 instrumentals. Codex's two "guardian" sessions (07:01 and 07:02) were automatic approval checks, not a seat.
 
