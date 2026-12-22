@@ -12,6 +12,8 @@ where the cause is unknown, it says so. We are glad Pylon exists, and we want it
    write:repository, write:issue, write:organization).
 3. Creating the repository failed (below), so Douglas made **pylonadd** to do the whole publish in one command,
    including filing the repository request on a single yes (D:\DPS PylonADD, built with Claude).
+4. The request (filed 2026-12-21 20:45 PT, an import of the public GitHub repository) was approved at
+   2026-12-22 05:02 PT. The import brought main at 9db863f (v0.59); the first push after it failed (failure 8).
 
 ## Failures and friction
 
@@ -47,6 +49,12 @@ where the cause is unknown, it says so. We are glad Pylon exists, and we want it
    with the web sign-in kept in Windows Credential Manager. An API endpoint or a Pylon command would remove the
    hand-off.
 7. **`pylon commit --help` prints nothing.** `pylon commit -h` passes through to git's usage. Minor.
+8. **The git credential helper only works with pylon on PATH.** `pylon login` writes
+   `credential.https://git.hypolayer.com.helper = !pylon credential` to the global ~/.gitconfig by bare name, but
+   the Windows install puts pylon.exe in %LOCALAPPDATA%\pylon, which a background or agent shell may not have on
+   PATH. The first push after approval (05:08 PT, from an unattended watcher) failed with "pylon: command not
+   found" and "could not read Username for 'https://git.hypolayer.com'". pylonadd now puts pylon's folder on PATH
+   for its child processes, and the rerun at 05:10 PT pushed. Writing the helper with pylon's full path would fix it.
 
 ## Agents that worked here, and what Pylon sees
 
