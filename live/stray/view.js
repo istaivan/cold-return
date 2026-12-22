@@ -162,8 +162,9 @@ export function mountStray(container, sc, opts = {}) {
   const pieces = 1 + Math.min(6, look.fragments || 0) + (look.binary ? 1 : 0)
   const heads = []
   for (let k = 0; k < pieces; k++) {
-    const head = new THREE.Sprite(keep(new THREE.SpriteMaterial({ map: glow, color: look.dark ? 0x554c44 : tint, blending: look.dark ? THREE.NormalBlending : THREE.AdditiveBlending, depthWrite: false, transparent: true })))
-    head.scale.setScalar((look.dark ? 0.35 : 0.9) * (k ? 0.55 : 1) * (look.nucleus || 1)); scene.add(head)
+    // a dark nucleus reads as dim grey stone, not black on black (the v0.59 take: a Rock comet vanished on its flyby)
+    const head = new THREE.Sprite(keep(new THREE.SpriteMaterial({ map: glow, color: look.dark ? 0x9a8f84 : tint, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: look.dark ? 0.75 : 1 })))
+    head.scale.setScalar((look.dark ? 0.55 : 0.9) * (k ? 0.55 : 1) * (look.nucleus || 1)); scene.add(head)
     const tails = []
     const mk = (color, w) => { const g = keep(new THREE.BufferGeometry()); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(6 * 3), 3)); const l = new THREE.Line(g, keep(new THREE.LineBasicMaterial({ color, transparent: true, opacity: w, blending: THREE.AdditiveBlending, depthWrite: false }))); scene.add(l); return l }
     if (!look.dark && look.gain > 0.05) {

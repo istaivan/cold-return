@@ -31,10 +31,17 @@ const shot=async name=>{
 }
 const once=async name=>{if(!marks.some(([n])=>n===name))await shot(name)}
 async function click(id,ms=1100){
-  const loc=p.locator(id.startsWith('#')||id.startsWith('[')?id:'[data-a="'+id+'"]').first()
-  if(!await loc.count()||!await loc.isVisible()||!await loc.isEnabled())return false
-  await loc.scrollIntoViewIfNeeded()
-  const b=await loc.boundingBox()
+  // v0.59 rehearsal fix: at 100x the game redraws its controls each cycle, so a button found a moment ago can be
+  // replaced before the click. Look it up again (up to three times) instead of failing on a detached element.
+  let b=null
+  for(let k=0;k<3&&!b;k++){
+    const loc=p.locator(id.startsWith('#')||id.startsWith('[')?id:'[data-a="'+id+'"]').first()
+    try{
+      if(!await loc.count()||!await loc.isVisible()||!await loc.isEnabled())return false
+      await loc.scrollIntoViewIfNeeded({timeout:2000})
+      b=await loc.boundingBox()
+    }catch(err){if(!/not attached|detached|Target closed/i.test(err.message))throw err;await sleep(150)}
+  }
   if(!b)return false
   await p.mouse.move(b.x+b.width*.5,b.y+b.height*.5,{steps:take?7:1})
   await p.mouse.click(b.x+b.width*.5,b.y+b.height*.5)
@@ -166,7 +173,7 @@ async function campaign(n){
     }
     if(s.event?.kind==='graze'){
       // v0.59: a near miss: hear the leader's comeback and the crowd, then seize the comet if we can afford it
-      await sleep(take?5200:60);await once('43_near_miss')
+      await sleep(take?2900:60);await once('43_near_miss');await sleep(take?2300:0)   // the still catches the comet crossing the limb
       const can=await p.locator('[data-a="pick-0"]').isEnabled().catch(()=>false)
       await sleep(take?1400:20);await click(can?'pick-0':'pick-1');continue
     }

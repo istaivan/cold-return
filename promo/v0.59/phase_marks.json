@@ -1,0 +1,142 @@
+{
+  "marks": [
+    [
+      "26_d20_serendipity",
+      15.918
+    ],
+    [
+      "35_farwatch",
+      21.008
+    ],
+    [
+      "32_starbase",
+      26.075
+    ],
+    [
+      "21_council_leader",
+      29.042
+    ],
+    [
+      "23_council_crew",
+      48.509
+    ],
+    [
+      "25_council_launch",
+      55.183
+    ],
+    [
+      "08_launch",
+      61.088
+    ],
+    [
+      "09_orbit",
+      63.572
+    ],
+    [
+      "10_transfer",
+      66.564
+    ],
+    [
+      "11_species",
+      70.98
+    ],
+    [
+      "12_rival",
+      73.99
+    ],
+    [
+      "13_log",
+      86.177
+    ],
+    [
+      "36_lucasta",
+      87.779
+    ],
+    [
+      "33_stratagem",
+      98.76
+    ],
+    [
+      "19_comet",
+      103.788
+    ],
+    [
+      "30_ground_zero",
+      115.071
+    ],
+    [
+      "31_shockwave",
+      116.557
+    ],
+    [
+      "14_adapt",
+      117.105
+    ],
+    [
+      "15_defense",
+      128.507
+    ],
+    [
+      "17_adapted",
+      166.196
+    ],
+    [
+      "37_flightdeck",
+      180.647
+    ],
+    [
+      "38_hologram",
+      181.838
+    ],
+    [
+      "16_battle",
+      188.434
+    ],
+    [
+      "27_battle_cutscene",
+      196.903
+    ],
+    [
+      "34_sectors",
+      203.741
+    ],
+    [
+      "43_near_miss",
+      211.304
+    ],
+    [
+      "18_result",
+      289.656
+    ],
+    [
+      "44_fortune",
+      308.794
+    ],
+    [
+      "20_cold",
+      315.748
+    ]
+  ],
+  "frames": 9680,
+  "seconds": 500.7168719768524,
+  "wall": 500.868,
+  "realtime": true,
+  "campaigns": [
+    {
+      "seed": 703389556,
+      "result": "Defeat",
+      "year": 2881,
+      "battles": 2,
+      "drafts": 11,
+      "approaches": 3
+    },
+    {
+      "seed": 3028775626,
+      "result": "Defeat",
+      "year": 5813,
+      "battles": 0,
+      "drafts": 18,
+      "approaches": 3
+    }
+  ]
+}
