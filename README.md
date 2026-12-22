@@ -1,4 +1,4 @@
-# Cold Return • v0.58
+# Cold Return • v0.59
 
 A browser strategy game by Douglas P. Stoothoff for Winter GenJam 2026. The war starts with an ice ball. Its consequences run for generations.
 
@@ -7,6 +7,16 @@ Run node tools/serve.mjs and open http://127.0.0.1:8123/. On Windows launch the 
 ## First orbit
 
 Choose New campaign. Scan, read the weakness, select a matching snowball and launch. Every cycle generates ore. Outposts increase production. Change the governor with the circular arrow. Tech level three opens shipyards. Space pauses and 1–4 set time speed. Next contact advances to the next consequential event with the governor active. Both governors now scan, target known weaknesses and repair. Battle intercepts are hours old, so a counter can still meet a re-formed fleet. Comet follows a snowball in flight: as it falls starward, its coma, jets and tails wake with the starlight. Each launch rides one of 22 real comet classes, from Jupiter-family comets to sungrazers, dark comets, Manx comets and interstellar visitors. The field guide keeps your sightings between campaigns. Our comets pause one year before contact to show whether they woke. About one system in ten is polar: the two worlds orbit nearly at right angles. The tactical display beside the chart shows a plan view, an edge-on elevation view, and the readouts for impact, signal lag, intel and fleets. **War Council (v0.52):** when a comet is launched, its leader addresses the massed host in a short cinematic. It intercuts the crew diverting the comet: a countdown, tug arrays, and the real delta-v and Kepler transfer. Each speech is tailored to the state of the war, the payload and the comet class. Voices are shaped to each species. Lines are early modern rhetoric with public-domain quotations from Shakespeare, Marlowe, Milton, the King James Bible, Pascal, Tacitus, the Rubáiyát, the Gita and more, each checked against a public-domain edition. The rival's address plays as an intercepted broadcast when you hold intel. Skip one, or skip all future councils. At 1× and 10× the clock now pauses when your launcher recharges, because no governor acts at those speeds. Drag or scroll the 3D chart. In Species, drag a specimen to turn it. See Guide in play for the counters and win condition. The music strip switches between DPS and MIDI. The volume slider also controls UI tones.
+
+## New in v0.59
+
+**Reversals of fortune.** When a comet misses a homeworld by a few thousand kilometres, the world it missed can seize it and throw it back. That comet might be the rival's own, one you knocked aside with a deflection, a stray, or a wanderer nobody announced. The tug burn is free when the miss was a whisker and only a few ore otherwise. The comet keeps its payload, gains force from the slingshot and arrives sooner, and the other side can seize it back, up to three reversals. The rival does it too.
+
+**The leader laughs it off.** At every near miss, our leader mocks the shot and lands one of fifty real comebacks from history: Churchill's "Nothing in life is so exhilarating as to be shot at without result", Twain's "The report of my death was an exaggeration", McAuliffe's "Nuts!", Emerson's "When you strike at a king, you must kill him" (and Omar Little's modern "Come at the king, you best not miss"). Each line carries who said it and where it is recorded. The high command adds a dry report, and the crowd laughs a sitcom laugh made from public-domain recordings and morphed into each species' own sound.
+
+**Sixteen fortunes**, which come more often to whoever is behind: an ice trove, a hidden ocean, an ancient vault, a refugee fleet, the long thaw, an incoming comet that falls apart, a solar storm on their defences, a squadron that defects, a mirror moon, a gravity wave that delays their comet, a lucky alignment, a seed vault that undoes the phage, platinum in the belt, a comet of plenty, an envoy of truce, and once per war, for a dying world, the ice that holds.
+
+**Sixteen oddities** are hidden, some in the campaign at every serendipity and more at high serendipity, some in your hands. ⚙ Settings counts the ones you have found.
 
 ## New in v0.58
 

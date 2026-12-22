@@ -8,6 +8,7 @@ import {byId} from '../comet/catalog.js'
 import {ALL_BATTLE_QUOTES} from '../fleet/quotes.js'
 import {voiceFor,hailPrefix,CLADES,DOCTRINES} from '../fauna/clades.js'
 import {plan,registerFor,timeline,intensity} from './prosody.js'
+import {COMEBACKS,say as comebackSay} from './comebacks.js'
 // v0.55: three body-plan voices join the world voices (beast for land animals, insect, avian)
 export const VOICES=['ice','ocean','volcanic','cloud','beast','insect','avian','crew','machine']
 const ALL=['ice','ocean','volcanic','cloud','beast','insect','avian','machine'],RIVALS=['ice','ocean','volcanic','cloud','beast','insect','avian','machine'],CREW=['crew']
@@ -234,6 +235,25 @@ export const lines={
  'st.c.split':L('The world is splitting in two. Nothing on it is alive.',CREW),
  'st.c.extinct':L('The sky is on fire from pole to pole. This is how the great beasts died.',CREW),
  'st.c.young':L('The cloud is still falling. This system is young, and it will not stop.',CREW),
+ // v0.59 NEAR MISSES AND REVERSALS (live/src/fortune.js): the leader mocks the miss, the high command reports it,
+ // and the crowd laughs (live/speech/laugh/<voice>.opus). Fifty real comebacks follow (live/speech/comebacks.js).
+ 'nm.lead.0':L('Was that it? Was that their best shot? Somebody tell them we are the big round thing in the middle.'),
+ 'nm.lead.1':L('They threw a mountain across the dark, and it missed. Somewhere over there, an engineer is updating his résumé.'),
+ 'nm.lead.2':L('Citizens, the sky has spoken, and the sky said: not today.'),
+ 'nm.lead.3':L('We have received their gift. We shall now return it to the sender, with postage paid and a little extra speed.'),
+ 'nm.lead.4':L('They aimed at our capital and hit nothing but a great deal of empty space. I congratulate the empty space on its victory.'),
+ 'nm.lead.5':L('My friends, I have never been so happy to be insulted by a rock.'),
+ 'nm.lead.6':L('Let it be written: on this day, the universe flinched, and we did not.'),
+ 'nm.lead.7':L('They will tell their children about the comet that nearly hit us. We will tell ours about the one that hit them back.'),
+ 'nm.cmd.0':L('Admiral here. Miss distance confirmed. I have had closer shaves with a razor.'),
+ 'nm.cmd.1':L('High command reports: their targeting computer appears to be a wet stone with a hopeful attitude.'),
+ 'nm.cmd.2':L('Tug crews have the comet on a line. Request permission to send it home where it belongs.'),
+ 'nm.cmd.3':L('Sir, the comet missed by a few thousand kilometres. On the scale of the universe, that is rude.'),
+ 'nm.cmd.4':L('All stations: stand down from panic. Resume ordinary levels of dread.'),
+ 'nm.rev.0':L('Reversal of fortune. The comet they threw at us is going back the way it came, faster and in a much worse mood.'),
+ 'nm.rev.1':L('They should never have thrown a mountain at a people who know how to catch.'),
+ 'nm.them.0':L('You missed us. We will not be so careless. Your comet is coming home.'),
+ ...Object.fromEntries(COMEBACKS.map((c,k)=>[c.id,L(comebackSay(c,k))])),
  // 4b THE FIRING SEQUENCE: crew callouts on the comms channel (Polyasset orate 'crew' = SAPI plus photoreal.radio)
  'k.0':L('Array at station. Nucleus acquired.',CREW),
  'k.1':L('Solution laid in.',CREW),
@@ -407,6 +427,8 @@ export function compose(s,f,pattern='full'){
   [lf&&recent(s,lf.t)&&lf.by===side&&roll(23)<.7, ()=>lf.kind==='siege'?'ftl.siege.0':'ftl.claim.0'],
   [lf&&recent(s,lf.t)&&lf.by!==side&&lf.from===side&&roll(24)<.7, ()=>'ftl.lost.0'],
   [s.lastBoom&&s.lastBoom.side===side&&recent(s,s.lastBoom.t,2)&&roll(42)<.6, ()=>'ev.boom.0'],
+  // v0.59: a comet seized from a near miss is being thrown back
+  [f.reversal&&has('nm.rev.0'), ()=>pick(['nm.rev.0','nm.rev.1'],seed,n*43+47)],
   // v0.58: a stray comet that struck one side lately, or a young system where the cloud still falls
   [s.lastStray?.res&&recent(s,s.lastStray.t,2)&&s.lastStray.res.side===1-side&&roll(44)<.7, ()=>'ev.stray.them.0'],
   [s.lastStray?.res&&recent(s,s.lastStray.t,2)&&s.lastStray.res.side===side&&roll(45)<.7, ()=>'ev.stray.us.0'],

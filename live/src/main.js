@@ -12,8 +12,12 @@ import { composeBattleVoiceover } from '../fleet/quotes.js'
 import * as d20 from '../dice/d20.js'
 import * as impact3d from '../impact/view.js'
 import * as stray3d from '../stray/view.js'
+import {COMEBACKS,cite as comebackCite,say as comebackSay} from '../speech/comebacks.js'
+import {voices as voiceLen} from '../speech/voices.js'
+import {lines as orLines} from '../speech/oration.js'
 import {kinds as cometKinds,byId as cometKind} from '../comet/catalog.js'
 import {mountCopyright,selfCheck as copyrightCheck} from './copyright.js'
+import * as eggs from './eggs.js'
 import {counts,version} from './counts.js'
 import {specFor,describe as bodyOf,CLADES,DOCTRINES,BIOMES,voiceFor} from '../fauna/clades.js'
 import * as watch from '../watch/view.js'
@@ -68,7 +72,7 @@ function title(){
   ui.innerHTML=(page?`<div class="shade"></div><div class="splash"><div class="eyebrow">Field manual &nbsp; 0${page} / 0${last}</div><h2>${h}</h2><p class="${cls||''}">${p}</p><p class="${cls||''}">${q}</p><div class="cta row">${B('page-'+(page-1),'← Back')}${B('page-'+((page+1)%pages.length),page===last?'Title ↗':'Next →','hot')}${B('start',cache?'Resume':'Play')}</div></div>`:
   `<div class="title"><div class="eyebrow">An interplanetary strategy game</div><h1>COLD<span>RETURN</span></h1><canvas id="cprt" class="cprt" role="img" aria-label="(c) 2026 Douglas P. Stoothoff"></canvas><p>Two civilizations. A thousand winters.<br>Roll Serendipity. Send the first snowball across the void.</p><div class="row cta">${B('start',cache?'Resume →':'New campaign →','hot')}${cache?B('new','New game'):''}${B('page-1','Briefing')}</div></div>`)+
   `<div class="dots row">${pages.map(([n],i)=>`<button aria-label="${n}" data-a="page-${i}" class="${i===page?'active':''}"></button>`).join('')}<small>${h}</small></div><small class="version">WINTER GENJAM &nbsp; / &nbsp; V${version}</small>`
-  if(!page){if(lastView!=='title')cprVisit++;lastView='title';const c=$('#cprt');if(c)cprStop=mountCopyright(c,{visit:cprVisit})}else lastView='page'+page
+  if(!page){if(lastView!=='title')cprVisit++;lastView='title';const c=$('#cprt');if(c)cprStop=mountCopyright(c,{visit:cprVisit,onEgg:foundEgg})}else lastView='page'+page
 }
 function newGame(openD20=true){
   const seed=crypto.getRandomValues(new Uint32Array(1))[0]
@@ -96,6 +100,39 @@ function mountStrayScene(e){
   }else cleanup=stray3d.mountStray($('#stray3d'),stray3d.sceneFor(s,e))
   if(settings.get('battleVoice'))cleanupVoice=council.speakSequence('crew',strayLines(e),radio.volume)
 }
+// v0.59: reversals of fortune (live/src/fortune.js). A comet missed us narrowly: the leader mocks it, the high
+// command reports it, a real comeback lands, the crowd laughs in our own species' sound, and we may seize the comet.
+function grazeAddress(e){
+  const n=e.g.n,me=s.civs[0],k=(s.seed+n*7)>>>0
+  const lead='nm.lead.'+(k%8),cb=COMEBACKS[(k*13+n)%COMEBACKS.length],cmd='nm.cmd.'+((k>>>3)%5)
+  return {voice:voiceFor(me,0),lead,cb,cmd}
+}
+function grazeModal(e){
+  const gz=e.g,ck=cometKind(gz.plain?'halley':gz.cls),me=s.civs[0],foe=s.civs[1],ad=grazeAddress(e)
+  const who=gz.source==='rival'?foe.name+'\'s '+g.payloads[gz.type][0]:gz.source==='deflected'?'The comet we knocked aside':gz.source==='unannounced'?'A wanderer nobody saw coming':'A stray comet'
+  const can=me.ore>=gz.cost&&gz.reversals<3
+  const line=(tag,text,cls='')=>`<div class="nm-line ${cls}"><small>${tag}</small> ${text}</div>`
+  return modal(`Near miss • ${gz.plain?'a plain long-period comet':ck.name} • ${gz.km.toLocaleString('en-US')} km`,`<div id="stray3d"></div>
+  <p><b class="ice">${who} missed ${me.name} by ${gz.km.toLocaleString('en-US')} km.</b> ${gz.reversals?'It has already been turned '+gz.reversals+(gz.reversals>1?' times':' time')+'. ':''}${gz.free?'It passed so close that our tugs can catch it for nothing.':'Catching it costs a short tug burn: '+gz.cost+' ore.'}</p>
+  <div class="nm-address">${line('LEADER',nmText(ad.lead))}${line('LEADER',comebackSay(ad.cb,(s.seed+gz.n)%6)+' <em>'+comebackCite(ad.cb)+'</em>')}${line('CROWD','laughter','crowd')}${line('HIGH COMMAND',nmText(ad.cmd))}</div>
+  <div class="row cta">${B('pick-0',can?(gz.free?'Seize it • throw it at '+foe.name+' (free)':'Seize it • throw it at '+foe.name+' (−'+gz.cost+' ore)'):'Seize it (need '+gz.cost+' ore)','hot',!can)}${B('pick-1','Let it pass')}</div>`,false)
+}
+const nmText=id=>orLines[id]?.t||''
+function mountGrazeScene(e){
+  cleanup=stray3d.mountStray($('#stray3d'),stray3d.sceneForGraze(s,e.g))
+  if(!settings.get('battleVoice'))return
+  const ad=grazeAddress(e),dur=id=>(voiceLen[ad.voice]?.[id]||3)
+  const timers=[],stops=[]
+  let laugh=null
+  stops.push(council.speakSequence(ad.voice,[ad.lead,ad.cb.id],radio.volume))
+  timers.push(setTimeout(()=>{laugh=new Audio('speech/laugh/'+ad.voice+'.opus');laugh.volume=Math.min(1,radio.volume()*0.85);laugh.play().catch(()=>{})},(dur(ad.lead)+dur(ad.cb.id))*1000+250))
+  timers.push(setTimeout(()=>{stops.push(council.speakSequence(ad.voice,[ad.cmd],radio.volume))},(dur(ad.lead)+dur(ad.cb.id)+2.6)*1000+250))
+  cleanupVoice=()=>{timers.forEach(clearTimeout);stops.forEach(f=>f?.());if(laugh){laugh.pause();laugh.src=''}}
+}
+function fortuneModal(e){
+  const good=['trove','ocean','greenhouse','plenty','miracle','cure'].includes(e.id)
+  return modal('Fortune • '+e.name,`<div class="fortune ${e.id==='miracle'?'miracle':''}"><div class="fortune-mark">${e.id==='miracle'?'✦':good?'❄':'✧'}</div><p>${e.line}</p></div><p class="tiny">Fortune comes more often to whoever is behind, and rarely saves a dying world. The rival can be lucky too.</p>${B('pick-0','Continue →','hot')}`,false)
+}
 function extinctionText(){
   const c=s.civs.find(x=>x.extinct);if(!c)return ''
   return `<b class="fire">Extinction.</b> ${c.name} ${c.extinct.kind==='split'?'was split in half':'died as the dinosaurs died'} by a ${cometKind(c.extinct.cls).name.toLowerCase()} that belonged to no one. ${c===s.civs[0]?'No one survived to answer.':'There is no one left to surrender.'}<br>`
@@ -118,7 +155,9 @@ function overlay(a,b,intel){
   }
   if(tab==='reset')return modal('Leave this system?',`<p>A new campaign replaces your saved orbit and rolls a fresh D20 Serendipity die.</p>${B('confirm','New system & D20 roll','hot')}`)
   if(e?.kind==='stray')return strayModal(e)
-  if(s.result)return modal(s.result,`<p>${s.ending==='extinction'?extinctionText():''}${s.result==='Victory'?'The inner fleet has signaled surrender. Snowfall is once again a weather report.':'The last dispatch has crossed the dark.'}</p><h3>${a.hp} : ${b.hp} hull &nbsp; / &nbsp; ${s.hits} impacts &nbsp; / &nbsp; ${s.t} years</h3><p>Serendipity ${Math.round(s.serendipity*100)}% (${band.label}) • ${s.deflections||0} comets deflected • ${s.missiles||0} nuclear salvos</p><p>${a.deck.map(i=>g.cards[i][0]).join(' • ')}</p>${B('confirm','Another system →','hot')} ${B('home','Title')}`,false)
+  if(e?.kind==='graze')return grazeModal(e)
+  if(e?.kind==='fortune')return fortuneModal(e)
+  if(s.result)return modal(s.result,`<p>${s.result==='Victory'&&a.hp>0&&a.hp<=a.max*.05?'<b class="ice">By a thread.</b> Victory with almost nothing left. The historians will call it inevitable.<br>':''}${s.ending==='extinction'?extinctionText():''}${s.result==='Victory'?'The inner fleet has signaled surrender. Snowfall is once again a weather report.':'The last dispatch has crossed the dark.'}</p><h3>${a.hp} : ${b.hp} hull &nbsp; / &nbsp; ${s.hits} impacts &nbsp; / &nbsp; ${s.t} years</h3><p>Serendipity ${Math.round(s.serendipity*100)}% (${band.label}) • ${s.deflections||0} comets deflected • ${s.missiles||0} nuclear salvos</p><p>${a.deck.map(i=>g.cards[i][0]).join(' • ')}</p>${B('confirm','Another system →','hot')} ${B('home','Title')}`,false)
   if(e?.kind==='near'){
     const r=comet.distanceAt(s.inner,s.outer,0,(s.t-e.f.start)/(e.f.end-e.f.start))
     const ck=cometKind(e.f.cls)
@@ -177,7 +216,8 @@ function overlay(a,b,intel){
     const on=k=>settings.get(k)?'On':'Off'
     const fam=(k,list)=>{const v=settings.get(k)||'mixed';return v==='mixed'?'Mixed ('+list.length+')':(list.find(x=>x.id===v)?.name||v)}
     const row=(k,label,desc,val)=>`<tr><td><b>${label}</b><br><span class="tiny">${desc}</span></td><td style="text-align:right">${B('set-'+k,val,val==='Off'?'':'active')}</td></tr>`
-    return modal('⚙ Settings',`<p class="tiny">Anything you switch off can be switched back on here. Choices stay with this browser or desktop profile.</p><table>
+    const odd=eggs.summary()
+    return modal('⚙ Settings',`<p class="tiny">Anything you switch off can be switched back on here. Choices stay with this browser or desktop profile. <b class="ice">Oddities found: ${odd.n}/${odd.total}</b>${odd.n?' • '+odd.names.join(' • '):' • some are hidden in the campaign, some in your hands'}</p><table>
       ${settings.ROWS.map(([k,l,d])=>row(k,l,d,k==='countdown'?settings.COUNTDOWN_LABEL[settings.get(k)]:on(k))).join('')}
       ${row('speechStyle','War Council style','16 stagings, each composing the address its own way: May Day review, signal fan, torchlight, newsreel, radio, posters, throne, bridge, hologram, elders, sermon, ultimatum, laconic decree, funeral, mass games, storm',fam('speechStyle',looks.SPEECH_STYLES))}
       ${row('arrivalStyle','Flag officer arrival','Choose the flight deck opening before the bridge relay',fam('arrivalStyle',address.styles))}
@@ -186,13 +226,24 @@ function overlay(a,b,intel){
       ${row('shockStyle','Shockwave style','Mixed follows the payload: dust wall, condensation ring, pyroclastic surge, ring of fire, water wall, plasma ring, spore bloom, glass shatter',fam('shockStyle',looks.SHOCK_STYLES))}
     </table>`)
   }
-  if(tab==='help')return modal('Command guide',`<p>${pages[2][1]}</p><p>${pages[2][2]}</p><p><b>v0.58 • Stray comets.</b> The white wanderers on the chart belong to no one. About once in a hundred cycles one of them turns inward and strikes: a moon, a world, either homeworld, a colony, a starbase, the mines, a fleet, or a garrison under another sun. Some systems are far busier: a young system still in its heavy bombardment, a comet shower, a migrating giant. The Transfer table and Farwatch show this system's infall. Tugs, PD and the mirror array can nudge a stray off your assets. Very rarely a stray is extinction-level: it splits a world in half, or ends it as the dinosaurs ended, and that side's war is over. ⚙ Settings turns the cutscenes off (the strikes still happen).</p><p><b>v0.57.</b> The flight deck receives the flag officer before battle. To stations skips to formations. Find poetry and letters under Dispatches → Command archive.</p><p><b>v0.56.</b> ⚙ Settings switches back on anything you switched off (War Councils, broadcasts, final approaches, the recharge pause, battle voices) and picks styles: 16 War Council stagings, 3 countdowns, 8 battle cutscene styles, 8 impact framings and 8 shockwaves, each Mixed by default. Colonies grow, sometimes in booms; a homeworld that falls can fight on from its colonies and retake itself; beaten fleets may scatter and regroup.</p><p><b>v0.55.</b> 🏗 cycles seven starbase types (Raise builds one of each); ♟ cycles nine stratagems (Arm rides your next comet, Use acts at once). Each species has a body plan and a doctrine: insects swarm, packs hunt the weak, herds close ranks, raptors raid, tides stack their strikes, drifts spread, stone endures, machines counter your last formation. Repeat a formation and the rival will read it. Once both worlds hold FTL, Sectors sends fleets to claim and defend other suns.</p><p>Serendipity (${Math.round(s.serendipity*100)}% • ${band.label}) governs planetary population (200–340 HP), tech rate, travel compression, nuclear missiles, comet deflection, close-orbit PD, colonies, and late-game starfleets. Space pauses • 1–4 set pace • Esc closes a view.</p>`)
+  if(tab==='help')return modal('Command guide',`<p>${pages[2][1]}</p><p>${pages[2][2]}</p><p><b>v0.59 • Reversals of fortune.</b> A comet that barely misses our world (theirs, one we knocked aside, a stray, or one nobody saw coming) can be seized and thrown back at them: free when the miss was a whisker, otherwise a few ore. It keeps its payload, hits harder and arrives sooner, and they may seize it back. The leader mocks the miss with a real comeback from history while the crowd laughs. Sixteen fortunes come more often to whoever is behind: ice troves, hidden oceans, refugee fleets, solar storms, defectors, and once, for a dying world, the ice that holds. Sixteen oddities are hidden; ⚙ Settings counts the ones you have found.</p><p><b>v0.58 • Stray comets.</b> The white wanderers on the chart belong to no one. About once in a hundred cycles one of them turns inward and strikes: a moon, a world, either homeworld, a colony, a starbase, the mines, a fleet, or a garrison under another sun. Some systems are far busier: a young system still in its heavy bombardment, a comet shower, a migrating giant. The Transfer table and Farwatch show this system's infall. Tugs, PD and the mirror array can nudge a stray off your assets. Very rarely a stray is extinction-level: it splits a world in half, or ends it as the dinosaurs ended, and that side's war is over. ⚙ Settings turns the cutscenes off (the strikes still happen).</p><p><b>v0.57.</b> The flight deck receives the flag officer before battle. To stations skips to formations. Find poetry and letters under Dispatches → Command archive.</p><p><b>v0.56.</b> ⚙ Settings switches back on anything you switched off (War Councils, broadcasts, final approaches, the recharge pause, battle voices) and picks styles: 16 War Council stagings, 3 countdowns, 8 battle cutscene styles, 8 impact framings and 8 shockwaves, each Mixed by default. Colonies grow, sometimes in booms; a homeworld that falls can fight on from its colonies and retake itself; beaten fleets may scatter and regroup.</p><p><b>v0.55.</b> 🏗 cycles seven starbase types (Raise builds one of each); ♟ cycles nine stratagems (Arm rides your next comet, Use acts at once). Each species has a body plan and a doctrine: insects swarm, packs hunt the weak, herds close ranks, raptors raid, tides stack their strikes, drifts spread, stone endures, machines counter your last formation. Repeat a formation and the rival will read it. Once both worlds hold FTL, Sectors sends fleets to claim and defend other suns.</p><p>Serendipity (${Math.round(s.serendipity*100)}% • ${band.label}) governs planetary population (200–340 HP), tech rate, travel compression, nuclear missiles, comet deflection, close-orbit PD, colonies, and late-game starfleets. Space pauses • 1–4 set pace • Esc closes a view.</p>`)
   return ''
 }
 const flight=()=>s.flight.find(f=>!f.side&&f.kind!=='missile')||s.flight.find(f=>f.kind!=='missile')
 const hasB=(c,id)=>(c.bases||[]).includes(id)
+// v0.59: oddities (live/src/eggs.js). The campaign's are hashed in the sim; these answer the player.
+function foundEgg(id){
+  const fresh=eggs.mark(id),e=eggs.info(id)
+  if(id==='konami')eggs.snow($('#game'))
+  if(s&&mode!=='title'&&['konami','snowball','sun','midnight'].includes(id))s.log.unshift([s.t,'Oddity • '+e.name+'. '+e.line])
+  if(fresh){notice='Oddity found ('+eggs.summary().n+'/'+eggs.EGGS.length+') • '+e.name+' • '+e.line;if(mode==='play'&&!s?.event&&!tab)render()}
+}
 function render(){
   clearActive();cprStop?.();cprStop=null;lastView='play'
+  for(const id of s?.eggs||[])if(eggs.mark(id))notice='Oddity found ('+eggs.summary().n+'/'+eggs.EGGS.length+') • '+eggs.info(id).name+' • '+eggs.info(id).line
+  if(s?.result==='Victory'&&s.civs[0].hp>0&&s.civs[0].hp<=s.civs[0].max*.05)eggs.mark('thread')
+  if(tab==='d20'&&s?.serendipity===1)eggs.mark('twenty')
+  if(s?.event?.kind==='fortune'&&!settings.get('fortunes')){notice='Fortune • '+s.event.name+' • '+s.event.line;g.decide(s,0);save()}
   if(s?.event?.kind==='stray'&&!settings.get('strays')){const r=s.event.res;g.decide(s,0);notice='Stray comet • '+r.lines[0]+' (⚙ Settings shows these cutscenes)';save()}
   if(pendingNotice&&s&&!tab){notice=pendingNotice;pendingNotice=''}
   const [a,b]=s.civs,intel=g.surveyed(s),e=s.event,band=g.serendipityBand(s.serendipity)
@@ -225,7 +276,7 @@ ${sg.name}: ${sg.effect}">${hasB(a,sb.id)?'✓ ':''}${sb.effect} • ${sg.effect
   <div class="log">${notice||s.log[0][1]}</div><canvas id="tac" width="472" height="312" aria-label="Tactical display"></canvas>
   <div class="time row"><h3>Year <span id="year">${s.t}</span></h3><small>Cycle ${s.turn}/38</small><div class="space"></div><span class="sub">${speed>=100?'Governor / 24 ore reserve':speed?'Manual orders':'Paused'}</span>
   ${[0,1,10,100,1000].map(n=>B('speed-'+n,n?n+'×':'Ⅱ',n===speed?'active':'')).join('')}${B('jump','Next contact  ⇥','hot')}</div>${overlay(a,b,intel)}`
-  if(e&&e!==heard)radio.cue(e.kind==='impact'||e.kind==='stray'?'contact':e.kind==='near'?'vent-open':'ion-lock')
+  if(e&&e!==heard)radio.cue(e.kind==='impact'||e.kind==='stray'||e.kind==='graze'?'contact':e.kind==='near'||e.kind==='fortune'?'vent-open':'ion-lock')
   heard=e
   queueMicrotask(checkCouncil)
   if($('#watch'))cleanup=watch.mount($('#watch'),s,g.math,(k,reward)=>{
@@ -266,6 +317,7 @@ ${sg.name}: ${sg.effect}">${hasB(a,sb.id)?'✓ ':''}${sb.effect} • ${sg.effect
   if($('#impact3d')&&e?.kind==='impact'){const struckSide=1-e.f.side,struck=s.civs[struckSide],loc=impact3d.computeImpactLocale(s,e.f,struckSide);cleanup=impact3d.mountImpact($('#impact3d'),{seed:s.seed+s.hits,payloadType:e.f.type,targetKind:struck.kind,targetSide:struckSide,localeInfo:loc,hit:e.hit,clade:struck.machine?null:struck.clade,
     style:looks.choose('impact',settings.get('impactStyle'),s.seed,s.hits*7+3),shock:looks.choose('shock',settings.get('shockStyle'),s.seed,s.hits*11+5,{payload:e.f.type,sea:/Ocean|Archipelago|Coastal|Shelf/.test(loc.locale)||struck.kind==='ocean',kind:struck.kind})})}
   if($('#stray3d')&&e?.kind==='stray')mountStrayScene(e)
+  if($('#stray3d')&&e?.kind==='graze')mountGrazeScene(e)
   if($('#forecast'))cleanup=comet.mountFlight($('#forecast'),s,e?.kind==='near'?e.f:flight(),'comet/assets/')
   if($('#fauna')){const c=s.civs[enemy];cleanup=fauna.mount($('#fauna'),specFor(s,enemy,(c.phage||0)>0&&!phageView?{phage:0}:{}))}
   if($('#sector3d')&&s.neighbors?.[sectorIdx]){cleanup=sector.mount($('#sector3d'),s,sectorIdx)}
@@ -339,12 +391,13 @@ function act(cmd){
   }
   else if(id==='focus')g.order(s,'focus',(s.civs[0].focus+1)%4)
   else if(id==='missile')g.order(s,'missile',mTarget)
-  else if(g.order(s,id,type)&&id==='launch'&&!speed)speed=Math.min(100,g.transitYears(s,0)<160?10:100)
+  else if(g.order(s,id,type)&&id==='launch'){if(!speed)speed=Math.min(100,g.transitYears(s,0)<160?10:100);if(new Date().getHours()===0)foundEgg('midnight')}
   save();render()
 }
 ui.onclick=e=>{const b=e.target.closest('button[data-a]');if(b&&!b.disabled)act(b.dataset.a)}
 window.onkeydown=e=>{
   if(e.repeat||e.target.tagName==='INPUT')return
+  {const egg=eggs.key(e.key);if(egg)foundEgg(egg)}
   if($('#address')){if(e.key==='Escape')$('#address button').click();return}
   if(councilOn){if(e.key==='Escape')$('#council [data-c="skip"]')?.click();return}
   if(mode==='title'){
@@ -399,10 +452,11 @@ async function init(){
     host.id='space';host.style.cssText='position:absolute;left:0;top:72px;width:900px;height:500px;display:none'
     $('#ui').before(host)
     const renderer=space.mount(host);if(renderer.selfCheck())map={host,renderer};else renderer.dispose()
+    host.addEventListener('click',ev=>{const r=host.getBoundingClientRect(),dx=ev.clientX-r.left-r.width/2,dy=ev.clientY-r.top-r.height/2;if(Math.hypot(dx,dy)<70){const egg=eggs.starClick();if(egg)foundEgg(egg)}})   // v0.59: the star noticed
   }catch(err){console.warn('Chart view',err.message)}
   window.cold={get state(){return s},async selfCheck(){
     for(let i=0;i<60&&!view.selfCheck();i++)await new Promise(r=>setTimeout(r,50))
-    return {copyright:copyrightCheck(),strays:g.straysCheck()&&stray3d.selfCheck(),archive:audioCheck(),shipboard:address.selfCheck(),farwatch:watch.selfCheck(g.create(174),g.math),kernel:loaded,simulation:g.selfCheck(),phaser:view.selfCheck(),fauna:!!(await fauna.selfCheck()),sound:await radio.selfCheck(),manifest:counts.JavaScript>0,comet:await cometCheck(),council:council.selfCheck(),chart:map?map.renderer.selfCheck():view.selfCheck(),fleet:ships.selfCheck()&&battle3d.selfCheck(),d20:d20.selfCheck(),impact:impact3d.selfCheck(),prosody:prosody.selfCheck(),looks:looks.selfCheck()&&settings.selfCheck(),strategy:strategyCheck()&&sector.selfCheck()}
+    return {copyright:copyrightCheck(),strays:g.straysCheck()&&stray3d.selfCheck(),fortune:g.fortuneCheck()&&COMEBACKS.length===50&&eggs.selfCheck(),archive:audioCheck(),shipboard:address.selfCheck(),farwatch:watch.selfCheck(g.create(174),g.math),kernel:loaded,simulation:g.selfCheck(),phaser:view.selfCheck(),fauna:!!(await fauna.selfCheck()),sound:await radio.selfCheck(),manifest:counts.JavaScript>0,comet:await cometCheck(),council:council.selfCheck(),chart:map?map.renderer.selfCheck():view.selfCheck(),fleet:ships.selfCheck()&&battle3d.selfCheck(),d20:d20.selfCheck(),impact:impact3d.selfCheck(),prosody:prosody.selfCheck(),looks:looks.selfCheck()&&settings.selfCheck(),strategy:strategyCheck()&&sector.selfCheck()}
   }}
 }
 init()

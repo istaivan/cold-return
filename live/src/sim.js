@@ -13,6 +13,9 @@ import {cladeFor,doctrineFor,DOCTRINES,CLADES,BIOMES} from '../fauna/clades.js'
 import {STARBASES,baseById,STRATAGEMS,stratById,PLANET_CLASSES,GIANTS,moonTypesFor,siteValue} from './strategy.js'
 import {initStrays,strayCycle,strayImpact,fluxText,divertedPhrase,selfCheck as straysCheck} from './strays.js'
 export {fluxText,straysCheck,divertedPhrase}
+import {missChance,makeGraze,resolveGraze,aiGraze,unannounced,fortuneCycle,FORTUNES,selfCheck as fortuneCheck} from './fortune.js'
+export {FORTUNES,fortuneCheck}
+import {eggCycle} from './eggs.js'
 export {STARBASES,STRATAGEMS}
 
 // Seed-derived choices that must not touch the campaign dice when hashing side properties.
@@ -146,7 +149,7 @@ export function create(seed) {
     turn:0,hits:0,seen:0,scanUntil:0,launches:0,polar:0,
     serendipity,maxTech,serenCode:band.code,deflections:0,intercepts:0,missiles:0,
     lastImpact:null,lastBattleReport:null,lastDeflect:null,
-    ftlUnlocked:false,neighbors:[],ftlWar:false,lastFtl:null,truceUntil:0,lastForm:-1,version:'0.58'
+    ftlUnlocked:false,neighbors:[],ftlWar:false,lastFtl:null,truceUntil:0,lastForm:-1,version:'0.59'
   }
   const r=()=>roll(s),pick=a=>a[Math.floor(r()*a.length)]
   const name=()=>pick(['Ae','Va','Su','Ion','Ke','Iri','Or','Vol','Zy','Ca','Khe','Ry'])+pick(['ra','lis','nd','mere','th','os','dra','lin','tis','vora','ron','na'])
@@ -441,7 +444,7 @@ export function order(s,action,value=0,side=0) {
     }
     case 'deflect':{
       if(s.serendipity<.04||c.tech<1)return false
-      const inbound=s.flight.filter(f=>f.side!==side&&f.kind!=='missile'&&!f.fractured&&visible(s,f,side)).sort((a,b)=>a.end-b.end)[0]
+      const inbound=s.flight.filter(f=>f.side!==side&&f.kind!=='missile'&&!f.fractured&&!f.miss&&visible(s,f,side)).sort((a,b)=>a.end-b.end)[0]
       if(!inbound||!spend(16))return false
       const prob=Math.min(.92,math.cr_deflect_prob(c.pd||0,c.tech,s.serendipity)+(hasBase(c,'picket')?.08:0)+(hasBase(c,'mirror')?.08:0))
       if(inbound.decoy&&roll(s)<.5){
@@ -451,7 +454,9 @@ export function order(s,action,value=0,side=0) {
         break
       }
       if(roll(s)<prob){
-        s.flight.splice(s.flight.indexOf(inbound),1)
+        // v0.59: a deflected comet sometimes flies on and misses narrowly, and can then be seized (live/src/fortune.js)
+        if(hash(s.seed,0x6a41+inbound.start*7+inbound.end*13)<.55){inbound.miss=1;inbound.deflectedBy=side}
+        else s.flight.splice(s.flight.indexOf(inbound),1)
         s.deflections++;c.deflections=(c.deflections||0)+1
         s.lastDeflect={by:side,t:s.t,cleared:true}
         const sq=pickStarbaseQuote(s.seed,s.t+s.deflections*17)
@@ -572,7 +577,7 @@ function govern(s,i) {
   const offworldChance=sr<.04?0:Math.min(.78,.05+sr*.75)
   if(i && sr>=.15 && c.tech>=3)c.focus=c.hp<c.max*.35?2:(c.doctrine==='hive'||c.doctrine==='pack')?3:c.doctrine==='stone'||c.doctrine==='herd'?(c.hp<c.max*.6?2:3):3
   if((i||!surveyed(s))&&c.scans<(D.scan>=1.4&&c.ore>=50?3:2)&&c.ore>=32)buy('scan')
-  const threat=s.flight.find(f=>f.side!==i&&f.kind!=='missile'&&!f.fractured&&visible(s,f,i)&&(f.end-s.t)<s.step*2)
+  const threat=s.flight.find(f=>f.side!==i&&f.kind!=='missile'&&!f.fractured&&!f.miss&&visible(s,f,i)&&(f.end-s.t)<s.step*2)
   if(threat&&sr>=.04&&c.tech>=1&&c.ore>=32&&roll(s)<Math.min(.62,(.08+sr*.48)*D.deflect))buy('deflect')
   // stratagems, starbases and conquest between stars are the player's own choices; the home governor only holds the line
   const ai=i===1
@@ -732,6 +737,16 @@ function cycle(s,auto){
   theatre(s)
   regroupCycle(s)
   strayCycle(s,tell)   // v0.58: maybe one wandering comet turns inward
+  // v0.59: an unannounced near miss, and the sixteen fortunes (weighted toward whoever is behind)
+  const ug=unannounced(s)
+  if(ug){tell(s,'Unannounced: a wanderer nobody saw coming skimmed '+s.civs[ug.side].name+' by '+ug.km.toLocaleString('en-US')+' km!');if(ug.side===0&&!s.event)s.event={kind:'graze',g:ug};else if(ug.side===1)aiGraze(s,ug,{tell,transitYears})}
+  for(const i of [0,1]){
+    const fv=fortuneCycle(s,i)
+    if(!fv)continue
+    tell(s,(i?s.civs[1].name+' • ':'Fortune • ')+fv.name+'. '+fv.line)
+    if(i===0&&!s.event)s.event={kind:'fortune',...fv}
+  }
+  eggCycle(s,tell)   // v0.59: the campaign's oddities (live/src/eggs.js)
 }
 
 function finish(s){
@@ -790,6 +805,15 @@ function impact(s,f){
     finish(s)
     return
   }
+  // v0.59 REVERSALS: a comet can miss narrowly, and the world it missed may seize it and throw it back
+  if(f.miss||hash(s.seed,0x6a40+f.start*7+f.end*13+(f.reversal||0)*101)<missChance(s,f)){
+    const struck=1-f.side
+    const g=makeGraze(s,struck,{cls:f.cls,type:f.type,force:f.force,source:f.deflectedBy===struck?'deflected':(f.side?'rival':'ours'),reversals:f.reversal||0})
+    tell(s,payloads[f.type][0]+(f.deflectedBy===struck?', knocked aside,':'')+' missed '+c.name+' by '+g.km.toLocaleString('en-US')+' km!')
+    if(struck===0)s.event={kind:'graze',g}
+    else aiGraze(s,g,{tell,transitYears})
+    finish(s);return
+  }
   const bonus=c.weak===f.type?8:c.resist===f.type?-7:0
   const block=f.type===3?0:Math.min(f.frag?1:2,c.shield)
   const pdChip=Math.round((c.pd||0)*2*(f.frag?1.5:1))
@@ -843,8 +867,8 @@ export function advance(s,years,auto=true){
     const w=s.quiet?null:s.flight.reduce((p,q)=>q.kind!=='missile'&&q.near>=s.t&&!q.shown&&(!p||p.near>q.near)?q:p,null)
     s.t=Math.min(goal,s.next,f?.end??Infinity,w?.near??Infinity,st?.end??Infinity)
     if(s.t===s.next)cycle(s,auto)
-    if(s.t===f?.end)impact(s,f)
-    if(!s.event&&!s.result&&st&&s.t===st.end){const ev=strayImpact(s,st,{tell,strikeExile,colonySites});if(ev)s.event=ev;finish(s)}
+    if(s.t===f?.end&&!s.event)impact(s,f)   // v0.59: an event from this cycle is shown first; the impact follows
+    if(!s.event&&!s.result&&st&&s.t===st.end){const ev=strayImpact(s,st,{tell,strikeExile,colonySites,graze:(side,o)=>{const g=makeGraze(s,side,o);if(side===0)return {kind:'graze',g};aiGraze(s,g,{tell,transitYears});return null}});if(ev)s.event=ev;finish(s)}
     if(!s.event&&!s.result&&s.t===w?.near){
       w.shown=1
       const level=wake(s,w),awake=level>.25,stir=level>.06,inert=byId(w.cls).look.gain<.2
@@ -875,6 +899,8 @@ export function decide(s,k){
   const [a,b]=s.civs
   if(e.kind==='near'){if(k===1)s.quiet=1}
   else if(e.kind==='stray'){}   // v0.58: a stray comet's cutscene; its effects were applied as it struck
+  else if(e.kind==='graze'){resolveGraze(s,e.g,k===0,{tell,transitYears})}   // v0.59: 0 seize it, 1 let it pass
+  else if(e.kind==='fortune'){}
   else if(e.kind==='impact'){
     for(const [c,id] of [[a,e.draw[k]],[b,draft(b,e.draw)]]){
       cards[id][3](c);c.deck.push(id)

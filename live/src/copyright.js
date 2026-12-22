@@ -109,7 +109,8 @@ export function mountCopyright(canvas, opts = {}) {
   const still = !!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches
   const REST = 2.9, STEP = 0.085, T = fam.T, CYCLE = REST + maxRank * STEP + T, FIRST = 0.55
   const fonts = new Map(), fontFor = (k) => { if (!fonts.has(k)) fonts.set(k, plan.font(k)); if (fonts.size > 6) fonts.delete(fonts.keys().next().value); return fonts.get(k) }
-  const CREAM = '#fff6df', ICE = '#8de9ee', HOT = look.tint || '#ffd9a0', ION = look.ionTint || '#9fd4ff', DUST = '#ffd9a0'
+  if (n === 13) opts.onEgg?.('thirteen')
+  const CREAM = n === 13 ? '#d6ffd0' : '#fff6df', ICE = '#8de9ee', HOT = look.tint || '#ffd9a0', ION = look.ionTint || '#9fd4ff', DUST = '#ffd9a0'
   const gain = Math.min(1.6, look.gain), dark = look.dark || 0
   const burstAt = 0.3 + (mix(LAUNCH, n, 5) % 1000) / 2500
   // fixed proportional slots, so letters in two different faces never collide mid-cascade; each face fits its slot
@@ -127,7 +128,7 @@ export function mountCopyright(canvas, opts = {}) {
     ctx.clearRect(0, 0, W, H)
     // the caption: return number, comet class and the face the line stands in, dimming while a cascade passes
     const capA = ph < REST ? Math.min(1, ph / 0.6 + (k ? 0 : 1)) : Math.max(0, 1 - (ph - REST) / 0.5)
-    const caption = ('RETURN ' + n + ' · ' + cls.name + ' · ' + fontFor(k).skeleton.label).toUpperCase()
+    const caption = (n === 13 ? 'RETURN 13 · UNLUCKY FOR SOME · ' + cls.name : 'RETURN ' + n + ' · ' + cls.name + ' · ' + fontFor(k).skeleton.label).toUpperCase()   // v0.59 oddity
     ctx.font = '700 9.5px Consolas, monospace'; ctx.textBaseline = 'top'
     ctx.fillStyle = rgba(ICE, 0.14 + 0.46 * capA); ctx.fillText(caption, left + 1, base + size * 0.95)
     const flying = []

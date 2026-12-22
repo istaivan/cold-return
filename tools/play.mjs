@@ -164,6 +164,13 @@ async function campaign(n){
       await sleep(take?3800:60);await once('39_stray');await sleep(take?2400:20)
       await click('pick-0');continue
     }
+    if(s.event?.kind==='graze'){
+      // v0.59: a near miss: hear the leader's comeback and the crowd, then seize the comet if we can afford it
+      await sleep(take?5200:60);await once('43_near_miss')
+      const can=await p.locator('[data-a="pick-0"]').isEnabled().catch(()=>false)
+      await sleep(take?1400:20);await click(can?'pick-0':'pick-1');continue
+    }
+    if(s.event?.kind==='fortune'){await sleep(take?2600:40);await once('44_fortune');await click('pick-0');continue}
     if(s.result)break
     const a=s.civs[0],e=s.event
     if(e?.kind==='near'){

@@ -1,8 +1,8 @@
 {
- "clips_indexed": 2313,
- "clips_wanted": 2313,
- "decoded": 2313,
- "rendered_from_current_bank": 2313,
+ "clips_indexed": 2841,
+ "clips_wanted": 2841,
+ "decoded": 2841,
+ "rendered_from_current_bank": 2841,
  "per_voice": {
   "crew": {
    "clips": 22,
@@ -10,56 +10,56 @@
    "mean": 4.74
   },
   "ice": {
-   "clips": 303,
-   "seconds": 2676.7,
-   "mean": 8.83
+   "clips": 369,
+   "seconds": 3352.7,
+   "mean": 9.09
   },
   "ocean": {
-   "clips": 289,
-   "seconds": 2345.7,
-   "mean": 8.12
+   "clips": 355,
+   "seconds": 2948.7,
+   "mean": 8.31
   },
   "volcanic": {
-   "clips": 289,
-   "seconds": 2741.9,
-   "mean": 9.49
+   "clips": 355,
+   "seconds": 3456.4,
+   "mean": 9.74
   },
   "cloud": {
-   "clips": 289,
-   "seconds": 2492.0,
-   "mean": 8.62
+   "clips": 355,
+   "seconds": 3116.6,
+   "mean": 8.78
   },
   "beast": {
-   "clips": 283,
-   "seconds": 2499.3,
-   "mean": 8.83
+   "clips": 349,
+   "seconds": 3148.3,
+   "mean": 9.02
   },
   "insect": {
-   "clips": 283,
-   "seconds": 2137.9,
-   "mean": 7.55
+   "clips": 349,
+   "seconds": 2687.8,
+   "mean": 7.7
   },
   "avian": {
-   "clips": 283,
-   "seconds": 2205.7,
-   "mean": 7.79
+   "clips": 349,
+   "seconds": 2784.8,
+   "mean": 7.98
   },
   "machine": {
-   "clips": 272,
-   "seconds": 2262.4,
-   "mean": 8.32
+   "clips": 338,
+   "seconds": 2857.1,
+   "mean": 8.45
   }
  },
  "pack_bytes": {
   "crew": 397641,
-  "ice": 11887196,
-  "ocean": 9295714,
-  "volcanic": 12017121,
-  "cloud": 10077960,
-  "beast": 10965795,
-  "insect": 8761446,
-  "avian": 8758804,
-  "machine": 8104809
+  "ice": 14899855,
+  "ocean": 11756031,
+  "volcanic": 15194282,
+  "cloud": 12667903,
+  "beast": 13860122,
+  "insect": 11072521,
+  "avian": 11132609,
+  "machine": 10314327
  },
  "failures": []
 }

@@ -1,0 +1,14 @@
+{
+ "voices": [
+  "avian",
+  "beast",
+  "cloud",
+  "crew",
+  "ice",
+  "insect",
+  "machine",
+  "ocean",
+  "volcanic"
+ ],
+ "sources": "speech_src/laugh/CREDITS.md"
+}

@@ -38,7 +38,14 @@ export function sceneFor(s, e) {
     star: t.kind === 'system' || t.kind === 'garrison' ? (s.neighbors[t.sys]?.starColor || '#ffe09d') : (s.stars?.[0]?.color || '#ffe09d') }
 }
 
-export const MODES = ['planet', 'moon', 'shatter', 'scar', 'split', 'chicxulub', 'base', 'mines', 'fleet']
+export const MODES = ['planet', 'moon', 'shatter', 'scar', 'split', 'chicxulub', 'base', 'mines', 'fleet', 'flyby']
+
+/** v0.59: a near miss: the comet skims past a homeworld and flies on (live/src/fortune.js). */
+export function sceneForGraze(s, g) {
+  const c = s.civs[g.side]
+  return { mode: 'flyby', tex: HOME_TEX[c.kind] || 'Ice', side: g.side, gas: false, look: byId(g.plain ? 'halley' : g.cls).look, cls: byId(g.cls), ext: false, ships: 0,
+    baseStyle: 'orbital', parentTex: 'Gas', seed: (s.seed + g.n * 613) | 0, star: s.stars?.[0]?.color || '#ffe09d', km: g.km }
+}
 
 export function mountStray(container, sc, opts = {}) {
   const doc = container.ownerDocument || document
@@ -149,7 +156,9 @@ export function mountStray(container, sc, opts = {}) {
   const target = sc.mode === 'base' ? station.position.clone().add(new THREE.Vector3(0, 0.1, 0))
     : sc.mode === 'fleet' ? new THREE.Vector3(0.4, 0.6, 1.9)
     : (body ? body.position.clone() : center.clone()).add(impactN.clone().multiplyScalar(R * (body?.scale.x || 1)))
+  if (sc.mode === 'flyby') target.copy(body.position).add(new THREE.Vector3(R * 1.32, R * 0.55, R * 0.9))   // just off the limb
   const from = target.clone().add(new THREE.Vector3(-8.5, 3.4, 3.6))   // in frame for most of the fall
+  const exit = target.clone().add(new THREE.Vector3(9, -1.5, 4.5))
   const pieces = 1 + Math.min(6, look.fragments || 0) + (look.binary ? 1 : 0)
   const heads = []
   for (let k = 0; k < pieces; k++) {
@@ -224,6 +233,10 @@ export function mountStray(container, sc, opts = {}) {
   let raf = 0, disposed = false, struck = false
   const ease = (x) => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x)
   function cometAt(p, out) {   // a falling arc into the target, accelerating near the end
+    if (sc.mode === 'flyby') {   // past the limb and away: a quadratic sweep, fastest at closest approach
+      const q = p < 0.5 ? 0.5 * (2 * p) ** 0.8 : 1 - 0.5 * (2 * (1 - p)) ** 0.8, a = from.clone().lerp(target, q * 2 > 1 ? 1 : q * 2), b = target.clone().lerp(exit, Math.max(0, q * 2 - 1))
+      return out.copy(q < 0.5 ? a : b)
+    }
     const q = 1 - (1 - p) ** 1.6
     return out.copy(from).lerp(target, q).add(new THREE.Vector3(0, Math.sin(q * Math.PI) * 0.55, 0))
   }
@@ -238,7 +251,7 @@ export function mountStray(container, sc, opts = {}) {
     if (parent) parent.rotation.y = t * 0.01
     // the comet and its tails, pointing away from the star
     heads.forEach((hd, k) => {
-      const p = Math.min(1, (t - hd.lag * 3) / TI), on = p < 1 && p > 0
+      const p = Math.min(1, (t - hd.lag * 3) / (sc.mode === 'flyby' ? TI * 2 : TI)), on = p < 1 && p > 0
       hd.head.visible = on; hd.tails.forEach(([l]) => (l.visible = on))
       if (!on) return
       cometAt(p, hd.head.position)
@@ -257,6 +270,13 @@ export function mountStray(container, sc, opts = {}) {
       })
       hd.head.material.opacity = 0.85 + 0.15 * Math.sin(t * 18 + k)
     })
+    if (sc.mode === 'flyby') {   // no impact: a shock shimmer in the upper air at closest approach, then calm
+      const d = Math.abs(t - TI)
+      ring.material.opacity = Math.max(0, 0.5 * (1 - d / 0.9)); ring.scale.setScalar(0.6 + Math.max(0, t - TI) * 1.4)
+      flash.material.opacity = Math.max(0, 0.35 * (1 - d / 0.5)); flash.scale.setScalar(2.2)
+      if (renderer) renderer.render(scene, camera)
+      raf = requestAnimationFrame(tick); return
+    }
     if (after > 0 && !struck) { struck = true; opts.onImpact?.() }
     if (after > 0) {
       const fl = Math.max(0, 1 - after / (sc.ext ? 1.6 : 0.9))
@@ -324,6 +344,6 @@ export function mountStray(container, sc, opts = {}) {
 }
 
 export function selfCheck() {
-  return MODES.length === 9 && typeof mountStray === 'function' && sceneFor({ seed: 1, stars: [{ color: '#fff' }], planets: [{ kind: 'Gas', moons: 3, moonTypes: ['icy'] }], civs: [{ kind: 'ice' }, { kind: 'ocean' }], neighbors: [] },
+  return MODES.length === 10 && typeof mountStray === 'function' && sceneFor({ seed: 1, stars: [{ color: '#fff' }], planets: [{ kind: 'Gas', moons: 3, moonTypes: ['icy'] }], civs: [{ kind: 'ice' }, { kind: 'ocean' }], neighbors: [] },
     { cls: 'giant', st: { n: 1 }, target: { kind: 'planet', planet: 0, side: -1 }, res: { ext: true, giant: true } }).mode === 'scar'
 }

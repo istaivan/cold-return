@@ -186,11 +186,19 @@ export function strayImpact(s, st, helpers) {
       }
       tell(s, s.civs[i].name + '\'s tugs nudged the stray comet aside. It sails past ' + diverted.was + ' and out into the dark.')
       s.lastStray = { ...st, diverted, missed: true, t: s.t }
+      // v0.59: a stray nudged off a homeworld passes close enough to seize (live/src/fortune.js)
+      if (t.kind === 'home' && helpers.graze) return helpers.graze(i, { cls: st.cls, plain: st.plain, type: 0, force: 2, source: 'stray' })
       return null
     }
   }
   if (!t || !t.kind) return null   // nothing left to strike (never expected: the planets are always there)
   const cls = byId(st.cls), u = h(s.seed, 0x5709, st.n), ext = st.extinction
+  // v0.59: a stray aimed at a homeworld sometimes misses by a whisker instead
+  if (t.kind === 'home' && !ext && helpers.graze && h(s.seed, 0x570b, st.n) < 0.3) {
+    tell(s, 'Stray comet • ' + (st.plain ? 'A plain long-period comet' : cls.name) + ' missed ' + describe(s, t) + ' by a whisker.')
+    s.lastStray = { ...st, missed: true, t: s.t }
+    return helpers.graze(t.side, { cls: st.cls, plain: st.plain, type: 0, force: 2, source: 'stray' })
+  }
   const res = { kind: t.kind, where: describe(s, t), side: t.side, ext, lines: [], diverted }
   const kick = (st.cls === 'giant' ? 14 : 0) + (st.cls === 'kreutz' || st.cls === 'megaburst' ? 4 : 0) + (st.cls === 'damocloid' || st.cls === 'dark' || st.cls === 'rock' ? 3 : 0)
   const civ = (i) => s.civs[i]

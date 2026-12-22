@@ -14,6 +14,7 @@ export const DEFAULTS = {
   arrivals:true,arrivalStyle:'mixed',
   battleVoice: true,     // captains, commanders and literary voice-overs in fleet battles (and the crew at a stray strike)
   strays: true,          // v0.58: stray comet cutscenes (the strikes happen either way; off, they are reported in the log)
+  fortunes: true,        // v0.59: fortune cards (the fortunes happen either way; off, they are reported in a notice)
   speechStyle: 'mixed', battleStyle: 'mixed', impactStyle: 'mixed', shockStyle: 'mixed',   // live/src/looks.js
 }
 export const ROWS = [
@@ -24,6 +25,7 @@ export const ROWS = [
   ['approaches', 'Final approach pauses', 'Our comets stop one year out so we can see whether they woke'],
   ['rechargePause', 'Recharge pause', 'At 1× and 10× the clock stops when the launcher is ready again'],
   ['arrivals','Shipboard addresses','Assembly and command hologram before each fleet decision'],
+  ['fortunes','Fortune cards','Troves, refugee fleets, solar storms and rare saves for a dying world: show each as a card, or only as a notice'],
   ['strays','Stray comet cutscenes','A comet that belonged to no one strikes a moon, a world, a base or a fleet: watch it, or read it in the log'],
   ['battleVoice', 'Battle voice-overs', 'Captains, starbase commanders and literary lines in fleet battles'],
 ]
