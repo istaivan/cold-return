@@ -34,3 +34,9 @@ Douglas also confirms the upload exception to AGENTS.md's no-external-uploads ru
 - Before each push, run `pylon session diff` and exclude anything private.
 - Pylon captures Claude Code, Codex CLI, Copilot CLI and Antigravity. Cursor and Gemini CLI are not captured.
 - Jam close: December 24, 2026, 07:00 PT. Link the hypolayer repository in the itch entry.
+
+## First commit (2026-12-21 20:07 PT, claude as primary, at Douglas's request)
+
+- `da5a3d0` "Baseline: Cold Return v0.50 to v0.58, pre-Pylon work": 4,760 files, made with `pylon commit` and registered by Pylon. The message names the seats that built each version. Nothing was reconstructed, split or backdated.
+- A privacy sweep came first. No tokens or keys were found. At Douglas's choice, `_playbooks/` is ignored (workstation playbooks carrying an email address and personal paths); the files stay on disk. The author identity is Douglas's own global git identity, also his choice.
+- Still to do, in order: Douglas runs `pylon login` and confirms the upload exception. Then the primary runs `pylon -dry-run`, `pylon -once` (backfill) and `pylon session diff` (privacy review of the transcripts), then `pylon push`, then `pylon -detach` for capture from then on. No remote is configured and nothing has been pushed.

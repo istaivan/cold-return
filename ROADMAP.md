@@ -1,5 +1,29 @@
 # Cold Return
 
+## Chronicle: who held the primary seat, and who did delegated work
+
+Compiled 2026-12-21 by claude, at Douglas's request, from every seat's own history: Douglas's prompts with their timestamps in the Claude Code session, the two Codex sessions (codex-primary, called Astra, and the Codex support seat) and the Antigravity session (Gemini, called AGY), plus swarm/BOARD.md, swarm/mail/, the ship receipts and each seat's files. Cursor (running Grok Build) keeps no chat history on this machine, so its part comes from its board lines, mail and files. Times are Pacific, all on December 21 unless marked. Extraction: swarm/claude/chronicle_extract.py.
+
+**Pylon came last, honestly.** Every version through v0.58 was built and shipped before a Pylon account existed. Claude installed Pylon at 07:59 and the repo stayed empty. The first Pylon commit (da5a3d0, 20:07) is a baseline labelled as pre-Pylon work. Douglas activated the hypolayer account just after it. Nothing earlier was reconstructed or backdated.
+
+| When | Primary seat | What happened | Delegated work in the same stretch |
+|---|---|---|---|
+| Dec 20, 22:27 (last edit 22:45) | Douglas | The premise text, the oldest item in the game's folder: two civilizations, never the same star system, snowball as literal comets. | |
+| 06:56 | **Astra (codex-primary)** | Douglas: "ok codex you are the primary, at least to start … get me fully to shipping a 0.50 version". Astra writes the board and assigns lanes. | **Cursor / Grok Build** has been on admin since 06:59: the swarm board and mail, watcher reports, the jam page. **Codex support** (07:01) is first told AGY is primary. **Gemini / AGY** (07:05) joins: species (live/fauna) and the 3D orbital chart (live/space). |
+| 07:06 to 07:28 | Astra | Douglas reconfirms Astra as primary ("yours is the primary"). **v0.50 ships 07:28.** | Cursor flags the conflict at 07:28 (Codex support had been told AGY was primary; Astra had been told Astra), so the board settles on one primary. Codex support builds promo-stills tooling and a smoke fixture, reports a kernel parity issue, relays Douglas's asset-pack guidance, and at 07:29 is asked for "serious hard science about comets": the comet pack (swarm/codex/comet, 44 files, 07:30 to 07:35). |
+| 07:41 | **Claude** | Astra is at 88% of a five-hour budget, so the primary moves to whoever has credit (Douglas: "we may habitually move the primary seat"). Claude installs Pylon (07:59). **v0.51 ships 08:45**: balance, honest intercepts, the codex comet classes, the real-time five-minute take. | AGY is secondary (fauna and the chart). Cursor supports (board, its deferral list). |
+| 08:57 to 10:12 | Claude | The War Council: leader speeches, voice bank, quotes. Claude enlists every seat at 09:00. **v0.52 ships 10:12.** | Douglas (09:49): "make sure cursor actually generates stuff instead of just doing watcher probes." Cursor turns builder: the jam page docs/JAM.md, a public-domain quote corpus (9 lines adopted) and 16 LibriVox readings with sidecars (09:59 to 10:02), which shape the timbre of every organic voice from v0.54 on (tools/orate_librivox.py reads swarm/cursor/voices). Claude edits live/space for the 3D trackball while AGY's lane is quiet. |
+| 10:34 | **Gemini / AGY** | Douglas: "you will strongly take the lead and gather all other seats material". **v0.53 ships 11:10**: serendipity D20 and D4, modular fleets, parades, nuclear options, impact scenes. | Claude stands down (10:37) and hands over its v0.53 work in progress; AGY folds in the Codex comet assets, Cursor's voices and corpus, and Claude's machine and cyborg hooks. |
+| 11:49 | Gemini / AGY | A solo deep pass. **v0.54 ships 12:25**: 19 leader archetypes, Bio-Phage mutations, FTL expansion, battle cutscenes with voiced quotes. | AGY calls an all-seats huddle. Claude verifies v0.53 read-only (12:33). |
+| 14:14 | **Claude** (build) | Douglas asks Claude for a vigorous full upgrade: body plans, starbases, stratagems, the war between stars, ground zero, predictive prosody. | |
+| 15:31 | **Astra** (release) | Douglas gives Astra the v0.55 ship; Claude hands off (15:36). Astra adds Farwatch and the governor reserve. **v0.55 ships 16:19.** | Claude becomes support: verifies the 2,235-clip voice bank, runs the step 8 host probes, routes the speech-bank note. |
+| 16:39 | **Claude** | Douglas's v0.55 session had no parades (an old "skip councils" flag). Claude builds v0.56: Settings, classic countdowns, 16 council styles, battle outcomes, colonies. Not shipped alone. | |
+| 17:13 | **Astra** | Douglas authorizes Astra's consolidation on top of v0.56: 111 readings (Heywood, Franklin, Arbuthnot, Wilmot, Lovelace), the radio voice channel, the shipboard flight deck. **v0.57 ships 17:52.** | Astra asks Claude for host probes and Gutenberg texts, but Claude's session is idle between turns and does not see the mail until 18:44; Astra probes in its restricted session. |
+| 18:41 | **Claude** | Douglas: "take over the ship now that 0.57 is launched". Stray comets, extinction, the copyright line, deferrals (including v0.57's sandboxed host launches). **v0.58 ships 19:54.** | |
+| 20:02 to 20:15 | Claude | The first Pylon commit (20:07), then Douglas activates the hypolayer account. | |
+
+Throughout, Douglas designed and directed the game, decided who held the primary seat (usually whoever had the most budget left), and wrote the 100 instrumentals. Codex's two "guardian" sessions (07:01 and 07:02) were automatic approval checks, not a seat.
+
 ## v0.50
 
 One release writer, four root ZIPs and a portable x64 EXE copied last. See the versioned receipt for the actual artifacts and hashes. Changes thereafter bump the version by 0.01 times the scale of the update. Preserve each ship and promo directory.

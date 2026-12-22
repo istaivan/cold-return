@@ -4,7 +4,9 @@ Made for Winter GenJam 2026 · © 2026 Douglas P. Stoothoff
 
 Theme: snowball. Host: hypolayer. Submissions were open from 18 December 2026, 9:00 PM, to 24 December 2026, 7:00 AM. The prize pool asks for commits made with Pylon, so the entry carries its context.
 
-Pylon 0.4.9 is installed. This folder is a git repo on main with no commits yet. Nothing has been pushed. Claude's standing order: only the primary commits, only with `pylon commit` and `pylon push`, and not until Douglas has logged in and confirmed the upload.
+**Honest timeline.** We built Cold Return all the way to v0.58 (shipped 21 December, 7:54 PM PT) before opening a Pylon account. Pylon was installed that morning, but the repository stayed empty. The first Pylon commit (da5a3d0, 8:07 PM) is a baseline labelled as pre-Pylon work, made just before the hypolayer account was activated. Nothing was reconstructed, split into invented steps or backdated. Pylon links the earlier agent sessions it can read (the Codex and Antigravity seats); Cursor's chats are not captured by Pylon. Who held the primary seat at each step, and who did delegated work, is chronicled in ROADMAP.md and on the Chain of command page of the in-game Field manual.
+
+Standing order: only the primary commits, only with `pylon commit` and `pylon push`.
 
 Speech recordings in `swarm/cursor/voices/` are LibriVox readings from the Internet Archive. The readers dedicated them to the public domain. Each file has a sidecar with the Archive address and a sha256. No Heywood play turned up there.
 
