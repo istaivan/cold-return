@@ -15,14 +15,18 @@ where the cause is unknown, it says so. We are glad Pylon exists, and we want it
 
 ## Failures and friction
 
-1. **A Claude Code session in this checkout was never ingested.** Codex and Antigravity sessions for the same folder
-   were. Evidence: `pylon session diff` lists 4 Codex and 1 Antigravity sessions for the folder and no Claude
-   session. `pylon session exclude claude:<session>/<prompt>` answers "unknown session selector … in this checkout".
-   `pylon push` prints "skipping <sha>: no prompt uuid … (session has no ingested prompt)" for every commit. A
-   `-dry-run -once` with `-projects-dir` pointing at a folder that holds only this project's transcript directory (a
-   junction to ~/.claude/projects/D--DPS-Phaser-Projects-Snowball-Winter-GenJam-2026-12-21-2026) logged no line for
-   it. The cause is unknown. Possibly relevant: the folder path has spaces; the transcript is 92 MB from one long
-   session with several compactions; the projects directory was reached through a junction.
+1. **A Claude Code session in this checkout was never ingested. Cause found: Windows folder names are decoded
+   wrongly.** Codex and Antigravity sessions for the same folder were ingested. Symptoms: `pylon session diff` lists 4
+   Codex and 1 Antigravity sessions for the folder and no Claude session; `pylon session exclude claude:<session>/<prompt>`
+   answers "unknown session selector … in this checkout"; `pylon push` prints "skipping <sha>: no prompt uuid …
+   (session has no ingested prompt)" for every commit. A `-dry-run -once` whose `-projects-dir` held a real copy of
+   this project's transcript folder shows why. Pylon reads all 9,912 events, but records the project as
+   `\D\\DPS\Phaser\Projects\Snowball\Winter\GenJam\2026\12\21\2026`, because it turns every `-` of the
+   directory name `D--DPS-Phaser-Projects-Snowball-Winter-GenJam-2026-12-21-2026` into a path separator. Claude Code's
+   encoding is lossy (every character that is not a letter or digit becomes `-`, including `:`, `\`, spaces and
+   hyphens), so the name cannot be decoded. On Windows no Claude folder can match this way. Each transcript line
+   already carries the real folder in its `cwd` field (`D:\DPS Phaser Projects\Snowball Winter GenJam 2026 12-21-2026`); reading that instead would fix it. (An earlier test through a directory junction showed nothing,
+   because Go's directory walk does not follow junctions; that test proved nothing either way.)
 2. **`pylon push` exits 0 when no commit gets any context.** The commits reached the remote with no sessions
    attached, and the only sign was the "skipping" lines. For a jam that pays on context, that should probably be a
    warning that stands out, or a non-zero exit behind a flag.
