@@ -1,0 +1,24 @@
+{
+    "file":  "tamburlainepart1_marlowe_2_64kb.mp3",
+    "source_url":  "https://archive.org/download/tamburlaine_part1_1106_librivox/tamburlainepart1_marlowe_2_64kb.mp3",
+    "archive_org_identifier":  "tamburlaine_part1_1106_librivox",
+    "work":  "Christopher Marlowe, Tamburlaine the Great, Part 1",
+    "section":  "Act 2",
+    "reader":  "LibriVox full cast",
+    "librivox_public_domain_statement":  "All LibriVox recordings are in the public domain. The volunteer readers dedicated their readings to the public domain.",
+    "sha256":  "c6f8fe71a0799f0892b63079558ce27522803c315827d1657f813e717d6e1f02",
+    "passages":  [
+                     {
+                         "start_s":  null,
+                         "end_s":  null,
+                         "note":  "Inside this section. Start and end seconds were not marked.",
+                         "quote_id":  "q.persepolis"
+                     },
+                     {
+                         "start_s":  null,
+                         "end_s":  null,
+                         "note":  "Inside this section. Start and end seconds were not marked.",
+                         "quote_id":  "q.elements"
+                     }
+                 ]
+}

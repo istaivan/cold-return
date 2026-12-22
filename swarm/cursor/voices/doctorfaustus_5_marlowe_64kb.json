@@ -1,0 +1,18 @@
+{
+    "file":  "doctorfaustus_5_marlowe_64kb.mp3",
+    "source_url":  "https://archive.org/download/doctor_faustus_1010_librivox/doctorfaustus_5_marlowe_64kb.mp3",
+    "archive_org_identifier":  "doctor_faustus_1010_librivox",
+    "work":  "Christopher Marlowe, Doctor Faustus",
+    "section":  "Act 5",
+    "reader":  "LibriVox full cast",
+    "librivox_public_domain_statement":  "All LibriVox recordings are in the public domain. The volunteer readers dedicated their readings to the public domain.",
+    "sha256":  "75ac21bebfc4ec272b5f108923f1ca65dda967e11a918d59174e5c936cc41b72",
+    "passages":  [
+                     {
+                         "start_s":  null,
+                         "end_s":  null,
+                         "note":  "Inside this section. Start and end seconds were not marked.",
+                         "quote_id":  "q.thousandships"
+                     }
+                 ]
+}

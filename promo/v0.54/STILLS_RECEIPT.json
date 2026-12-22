@@ -1,0 +1,638 @@
+{
+  "inputs": {
+    "01_title.png": "96257b3bea942880a8a27196671bbfdfa99030674c5bb1c29ef65b3b66c93c3f",
+    "02_hero.png": "589912a5b5118936959e34839aacf801c54299032076ab76b7c00b2feddf8ffc",
+    "03_brief.png": "4fb899770e0286687d2fe0339cfe4a8132664eb358972c35a8f1d39388bb7d23",
+    "04_brief.png": "fde3bafee4c8e6bb8d49a37bde60e540a8e814d1784874c56558b4d67510d292",
+    "05_brief.png": "10f9fac4d0a6f4d532cf3f03617c901edd48cc2d16f838fdf2862115d314da5f",
+    "06_brief.png": "c6d176fc983feff005269bbadad7259dc107adc219ab131a598d4b2b2ba00d15",
+    "07_brief.png": "0a5a2defa2eda0df1105f90f54640ee001407a0e9dbe4ce2991d5dc9ce8a11b0",
+    "08_launch.png": "3d08af2cfaccf0e6ae7bae530803adb4219488a1e0392aeb7d60463d0cdaa8a0",
+    "09_orbit.png": "3f029fe8cefb41a8661b82bf163db168ef484d92126cedb41434480abdcbc3f5",
+    "10_transfer.png": "a59c7b8c530cb7da3d03202169c9c319b67b31b5a9e371d8e51b347fe9bb8774",
+    "11_species.png": "c746b7557611dbbb068c3208b1302f2d0acca559bcb91feba8f052f6b0426c89",
+    "12_rival.png": "d6ea873abd1d38b41615d84108bea0499a0a544851d7145e32621075edc08f2e",
+    "13_log.png": "0617eaba87c85f0f716c68f55aab3df3636dbbfba506b57e850b0c09aaa0b721",
+    "14_adapt.png": "a1823b684f4c216dc4565abeba12229bec550797b2b13a1957c4f3ce24a850f0",
+    "15_defense.png": "640f871c1d70c2c7a1b9ccc40ddc7e2ce4c36095b025e2ff5e0406e802599f61",
+    "16_battle.png": "7e660c2022366339352923985a24b589ed4647de05dda2b3b8efd24a9b09d9c5",
+    "17_adapted.png": "576b6dd9f10399570387a216873a20b57165700a73dab357f7ca992d2dbc1273",
+    "18_result.png": "711aa1b205991c4cf62d4dcd1e28f421fe718cf0454d9572db9334bbc9b7ec62",
+    "20_cold.png": "12ed8003b2fa8318bf9094754af26227daaff152af33673b371a654adf1a0b82",
+    "21_council_leader.png": "4785db152e17df0cfa79288844dbf84b7dce68709a5eef0db9ac93e907288ee4",
+    "22_council_host.png": "91a032ab62ea95ba90f6e6d3134d3ad84901f48757c84f51286c0680cc823283",
+    "23_council_crew.png": "f07712aa49fbcfc0be1defd587d7e643365ffdb3d74dc041ef9ab8d800062e35",
+    "24_council_physics.png": "63f60ffddf8c2e7622705921cccfa189a6703ec4c3bd77c946564e50f66bd25e",
+    "25_council_launch.png": "0f1984c61a685056c37ef4a9852c2c59dafe0a2413bb8abf2777c582d6dffec3",
+    "26_d20_serendipity.png": "d2c1bb5bca211939d07b1504ca99993b33f4fd6b65479a559af7d1cd9cc9bbb0",
+    "27_battle_cutscene.png": "1643fc47f4d71913e7bbf1081fd3fcbb8cea65c8c240e4faff27f12a1c1d0136"
+  },
+  "gameplay": [
+    "08_launch.png",
+    "09_orbit.png",
+    "10_transfer.png",
+    "11_species.png",
+    "12_rival.png",
+    "13_log.png",
+    "14_adapt.png",
+    "15_defense.png",
+    "16_battle.png",
+    "17_adapted.png",
+    "18_result.png",
+    "20_cold.png",
+    "21_council_leader.png",
+    "22_council_host.png",
+    "23_council_crew.png",
+    "24_council_physics.png",
+    "25_council_launch.png",
+    "26_d20_serendipity.png",
+    "27_battle_cutscene.png"
+  ],
+  "outputs": [
+    {
+      "file": "ColdReturn_Title - ItchSize 630 x 500.jpg",
+      "sources": [
+        "01_title.png"
+      ],
+      "width": 630,
+      "height": 500,
+      "bytes": 125266,
+      "limit": 3000000,
+      "sha256": "e9fa8b82287a8c03652d1c7ff5e7a8b0523ba69c4c9f8e0bdc1bd090e4eb392a"
+    },
+    {
+      "file": "ColdReturn_Title - GameJolt 1280 x 720.jpg",
+      "sources": [
+        "01_title.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 370051,
+      "limit": 2000000,
+      "sha256": "3fe8870be801b08b36e6f7ceabe8f16c747900c052a6f4e27657ede90c09e3c4"
+    },
+    {
+      "file": "ColdReturn_Embed - Itch 640 x 360.jpg",
+      "sources": [
+        "01_title.png"
+      ],
+      "width": 640,
+      "height": 360,
+      "bytes": 120545,
+      "limit": 2000000,
+      "sha256": "d3c2a9a64c502246b1896e51e1c8fd656ce1ecf6bb9359eb1f915b96b712291b"
+    },
+    {
+      "file": "ColdReturn_Header - GameJolt 2000 x 500.jpg",
+      "sources": [
+        "02_hero.png"
+      ],
+      "width": 2000,
+      "height": 500,
+      "bytes": 247013,
+      "limit": 2000000,
+      "sha256": "19e7d3f2cf2612d609fbf8d77da6bccee96738f326d5eb218b51ef70552b25ae"
+    },
+    {
+      "file": "ColdReturn_Banner - Itch 960 x 300.jpg",
+      "sources": [
+        "02_hero.png"
+      ],
+      "width": 960,
+      "height": 300,
+      "bytes": 99353,
+      "limit": 2000000,
+      "sha256": "579bbc5350b6406787c98db1ff498f4b6d914e9cde4410f495b5f92b4f143fd5"
+    },
+    {
+      "file": "ColdReturn_Misc01_Title - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "01_title.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 370051,
+      "limit": 2000000,
+      "sha256": "3fe8870be801b08b36e6f7ceabe8f16c747900c052a6f4e27657ede90c09e3c4"
+    },
+    {
+      "file": "ColdReturn_Misc02_Hero - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "02_hero.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 369902,
+      "limit": 2000000,
+      "sha256": "345292c36da029fd2f13fb68c194a853209c2c7700c33cccceb048024b0b1c0f"
+    },
+    {
+      "file": "ColdReturn_Misc03_Brief - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "03_brief.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 286983,
+      "limit": 2000000,
+      "sha256": "0045c24f58041a9cfbab49412e46d6fc0636e5a9708201676b3284ea6c62c9eb"
+    },
+    {
+      "file": "ColdReturn_Misc04_Brief - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "04_brief.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 296288,
+      "limit": 2000000,
+      "sha256": "074e41f25dd454ab34612c27e4660bb7bf329798060a90876f45d788035b29c1"
+    },
+    {
+      "file": "ColdReturn_Misc05_Brief - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "05_brief.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 292721,
+      "limit": 2000000,
+      "sha256": "6bdda65980d203e3e50b3460b7f91e5dfd5debfd9ba590734dc3f79791840e07"
+    },
+    {
+      "file": "ColdReturn_Misc06_Brief - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "06_brief.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 296927,
+      "limit": 2000000,
+      "sha256": "2608ccf99eeec2a8c8bcd479756eed23530ad0b63f71239b80ae35344dcab59a"
+    },
+    {
+      "file": "ColdReturn_Misc07_Brief - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "07_brief.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 289026,
+      "limit": 2000000,
+      "sha256": "0c247f5dd75e64fded2141269b892bb8ec6b8b1c2bb1ac2289a86846b9a567cc"
+    },
+    {
+      "file": "ColdReturn_Misc08_Launch - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "08_launch.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 260314,
+      "limit": 2000000,
+      "sha256": "d1b9d2eef5ac4d471cb046c08a3f78f47773c15793cc95324b40e9219fdcece2"
+    },
+    {
+      "file": "ColdReturn_Misc09_Orbit - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "09_orbit.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 264560,
+      "limit": 2000000,
+      "sha256": "7546858b9422155a9a41f42dfdc2881b2d9047012f250a661294604f8c9a75e1"
+    },
+    {
+      "file": "ColdReturn_Misc10_Transfer - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "10_transfer.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 188865,
+      "limit": 2000000,
+      "sha256": "330160762b0576e92a0087d1d96db070a13c70e25423b7a453dc5cbf942ba6a5"
+    },
+    {
+      "file": "ColdReturn_Misc11_Species - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "11_species.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 154006,
+      "limit": 2000000,
+      "sha256": "27e3629b642192a835ab3aa453c78f053601e19f29965696658a85ed1dd8eb14"
+    },
+    {
+      "file": "ColdReturn_Misc12_Rival - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "12_rival.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 159946,
+      "limit": 2000000,
+      "sha256": "9e86aac95111237d9ec7a79508e73b4c802dae06733a54e605d66640357e6ef2"
+    },
+    {
+      "file": "ColdReturn_Misc13_Log - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "13_log.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 149172,
+      "limit": 2000000,
+      "sha256": "79d804b041b01938f393dcb529bbc77f3f5e892ca49bd554d7f4e82f2a58c5c0"
+    },
+    {
+      "file": "ColdReturn_Misc14_Adapt - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "14_adapt.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 167576,
+      "limit": 2000000,
+      "sha256": "69dc5a5ebd16ae86589db2ab247cef9c56276c3633aeb4b2e7a0d8cd6cb0b034"
+    },
+    {
+      "file": "ColdReturn_Misc15_Defense - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "15_defense.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 261023,
+      "limit": 2000000,
+      "sha256": "674c267e8e2994b81b8146ec5ba5be595af6ed0c3a66816f866b0dc35b2965e4"
+    },
+    {
+      "file": "ColdReturn_Misc16_Battle - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "16_battle.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 166637,
+      "limit": 2000000,
+      "sha256": "bc7ec4207b42a5c71cd3a3a92be93e0f3686dcb1defc72eafc943514ed175e75"
+    },
+    {
+      "file": "ColdReturn_Misc17_Adapted - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "17_adapted.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 168507,
+      "limit": 2000000,
+      "sha256": "8a40187b19f3997533f5f3e4f898ab536e5d92733265ea834efb1bcd99a92e11"
+    },
+    {
+      "file": "ColdReturn_Misc18_Result - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "18_result.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 136724,
+      "limit": 2000000,
+      "sha256": "b0126ef6ccc08b4b3b549cb85ac8a745d7f0ac58b172e16e1bb9ad2e31fb4850"
+    },
+    {
+      "file": "ColdReturn_Misc19_Cold - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "20_cold.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 151257,
+      "limit": 2000000,
+      "sha256": "8d469f7ef256f337aa29a599995344410b419a42d436856576a0300b1444d52a"
+    },
+    {
+      "file": "ColdReturn_Misc20_CouncilLeader - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "21_council_leader.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 98653,
+      "limit": 2000000,
+      "sha256": "e4b8d03a5ecf6a5458b87e35dc2d6aff941c4cc4d547b919a6e0500e67a12c44"
+    },
+    {
+      "file": "ColdReturn_Misc21_CouncilHost - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "22_council_host.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 135772,
+      "limit": 2000000,
+      "sha256": "bb4c19e1c564a4aa0121e707bd00f866c1b9b2d4fa35ae3cc9dc3d9b0b60752b"
+    },
+    {
+      "file": "ColdReturn_Misc22_CouncilCrew - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "23_council_crew.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 147911,
+      "limit": 2000000,
+      "sha256": "e6f4f47b868772ff182707aa048ffecb5b91541545f40047cccfb8acc4e743a5"
+    },
+    {
+      "file": "ColdReturn_Misc23_CouncilPhysics - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "24_council_physics.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 101234,
+      "limit": 2000000,
+      "sha256": "7870c60f1048ed349ff1e40f5e723f850b85b2b16e3fb172adb0f64426547d8e"
+    },
+    {
+      "file": "ColdReturn_Misc24_CouncilLaunch - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "25_council_launch.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 80642,
+      "limit": 2000000,
+      "sha256": "707885f45ce92dfaabe6f693d8c3f7035a784413bfba97d8567747b4b7cb734c"
+    },
+    {
+      "file": "ColdReturn_Misc25_D20Serendipity - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "26_d20_serendipity.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 189608,
+      "limit": 2000000,
+      "sha256": "e0e5843bcc593c5de4f5f003928b5ea35cd1ae5cc666064f1fd2b9f12a8177ef"
+    },
+    {
+      "file": "ColdReturn_Misc26_BattleCutscene - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "27_battle_cutscene.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 179310,
+      "limit": 2000000,
+      "sha256": "ee132bde85c052811db10b89b2960b86fdf4b28f0ec4cc5260fd8983a364ba03"
+    },
+    {
+      "file": "ColdReturn_Play01_Launch - Y8 760 x 570.jpg",
+      "sources": [
+        "08_launch.png"
+      ],
+      "width": 760,
+      "height": 570,
+      "bytes": 128056,
+      "limit": 2000000,
+      "sha256": "bbfe0f35e06c99ff47d9fac88efc168c68f4f6bf85455a58528c3534d5ab119a"
+    },
+    {
+      "file": "ColdReturn_Play01_Launch - Y8 1280 x 720.jpg",
+      "sources": [
+        "08_launch.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 260314,
+      "limit": 5000000,
+      "sha256": "d1b9d2eef5ac4d471cb046c08a3f78f47773c15793cc95324b40e9219fdcece2"
+    },
+    {
+      "file": "ColdReturn_Play02_Rival - Y8 760 x 570.jpg",
+      "sources": [
+        "12_rival.png"
+      ],
+      "width": 760,
+      "height": 570,
+      "bytes": 84718,
+      "limit": 2000000,
+      "sha256": "e0cf339e9805df2bdd7cc8ca7fd6e9dda2e2f4e1c65c81ca3896990d01e4ed91"
+    },
+    {
+      "file": "ColdReturn_Play02_Rival - Y8 1280 x 720.jpg",
+      "sources": [
+        "12_rival.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 159946,
+      "limit": 5000000,
+      "sha256": "9e86aac95111237d9ec7a79508e73b4c802dae06733a54e605d66640357e6ef2"
+    },
+    {
+      "file": "ColdReturn_Play03_Defense - Y8 760 x 570.jpg",
+      "sources": [
+        "15_defense.png"
+      ],
+      "width": 760,
+      "height": 570,
+      "bytes": 127283,
+      "limit": 2000000,
+      "sha256": "4d283bb5016439e3ae0c83527dccf984c3a828ab4326aadcf4107e4d1b1aa963"
+    },
+    {
+      "file": "ColdReturn_Play03_Defense - Y8 1280 x 720.jpg",
+      "sources": [
+        "15_defense.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 261023,
+      "limit": 5000000,
+      "sha256": "674c267e8e2994b81b8146ec5ba5be595af6ed0c3a66816f866b0dc35b2965e4"
+    },
+    {
+      "file": "ColdReturn_Play04_Cold - Y8 760 x 570.jpg",
+      "sources": [
+        "20_cold.png"
+      ],
+      "width": 760,
+      "height": 570,
+      "bytes": 81160,
+      "limit": 2000000,
+      "sha256": "5eeef873debb4b7af3512962d8f075b5f4ec4de0b82be014a5d91ab6ab45c11c"
+    },
+    {
+      "file": "ColdReturn_Play04_Cold - Y8 1280 x 720.jpg",
+      "sources": [
+        "20_cold.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 151257,
+      "limit": 5000000,
+      "sha256": "8d469f7ef256f337aa29a599995344410b419a42d436856576a0300b1444d52a"
+    },
+    {
+      "file": "ColdReturn_Play05_CouncilCrew - Y8 760 x 570.jpg",
+      "sources": [
+        "23_council_crew.png"
+      ],
+      "width": 760,
+      "height": 570,
+      "bytes": 74384,
+      "limit": 2000000,
+      "sha256": "8a4564f1a1076659e822a9ec63be2773d7caa61047992cb03d53af5da6c3b53e"
+    },
+    {
+      "file": "ColdReturn_Play05_CouncilCrew - Y8 1280 x 720.jpg",
+      "sources": [
+        "23_council_crew.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 147911,
+      "limit": 5000000,
+      "sha256": "e6f4f47b868772ff182707aa048ffecb5b91541545f40047cccfb8acc4e743a5"
+    },
+    {
+      "file": "ColdReturn_Play06_BattleCutscene - Y8 760 x 570.jpg",
+      "sources": [
+        "27_battle_cutscene.png"
+      ],
+      "width": 760,
+      "height": 570,
+      "bytes": 95934,
+      "limit": 2000000,
+      "sha256": "4b3631b066098ee0b87f481d59a62d5e3132a6bfede11b5e3e6a0424fc9dbc86"
+    },
+    {
+      "file": "ColdReturn_Play06_BattleCutscene - Y8 1280 x 720.jpg",
+      "sources": [
+        "27_battle_cutscene.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 179310,
+      "limit": 5000000,
+      "sha256": "ee132bde85c052811db10b89b2960b86fdf4b28f0ec4cc5260fd8983a364ba03"
+    },
+    {
+      "file": "ColdReturn_Landscape01_Launch - Y8 1920 x 1080.jpg",
+      "sources": [
+        "08_launch.png"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "bytes": 397439,
+      "limit": 5000000,
+      "sha256": "7a3e62b75d3412bd1568e1805014482d912e35fb422257b748d1ad0ebbd96a69"
+    },
+    {
+      "file": "ColdReturn_Portrait01_Transfer - Y8 1080 x 1920.jpg",
+      "sources": [
+        "09_orbit.png",
+        "10_transfer.png",
+        "11_species.png"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "bytes": 474979,
+      "limit": 5000000,
+      "sha256": "959707e3a68567c202f6575bac4d5cd563f4a72f0453ceefb0352d6d428d19aa"
+    },
+    {
+      "file": "ColdReturn_Card01_Rival - Y8 760 x 570.jpg",
+      "sources": [
+        "12_rival.png"
+      ],
+      "width": 760,
+      "height": 570,
+      "bytes": 84718,
+      "limit": 2000000,
+      "sha256": "e0cf339e9805df2bdd7cc8ca7fd6e9dda2e2f4e1c65c81ca3896990d01e4ed91"
+    },
+    {
+      "file": "ColdReturn_Landscape02_Defense - Y8 1920 x 1080.jpg",
+      "sources": [
+        "15_defense.png"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "bytes": 399504,
+      "limit": 5000000,
+      "sha256": "7bbba3bd4f97e6820664144e5cc710f6dbc88aa17e2a108ff5a52649387fb237"
+    },
+    {
+      "file": "ColdReturn_Portrait02_Adapted - Y8 1080 x 1920.jpg",
+      "sources": [
+        "16_battle.png",
+        "17_adapted.png",
+        "18_result.png"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "bytes": 389739,
+      "limit": 5000000,
+      "sha256": "5a00e9f05d9dc0bb924f21198caada85e2fb1c210d8b0edb2dee2ed6a1fd5281"
+    },
+    {
+      "file": "ColdReturn_Card02_Cold - Y8 760 x 570.jpg",
+      "sources": [
+        "20_cold.png"
+      ],
+      "width": 760,
+      "height": 570,
+      "bytes": 81160,
+      "limit": 2000000,
+      "sha256": "5eeef873debb4b7af3512962d8f075b5f4ec4de0b82be014a5d91ab6ab45c11c"
+    },
+    {
+      "file": "ColdReturn_Landscape03_CouncilCrew - Y8 1920 x 1080.jpg",
+      "sources": [
+        "23_council_crew.png"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "bytes": 221969,
+      "limit": 5000000,
+      "sha256": "9631013d573e6de1d02585690da3606f1e4856d21eccbe9efc51725c0718fb0c"
+    },
+    {
+      "file": "ColdReturn_Portrait03_CouncilLaunch - Y8 1080 x 1920.jpg",
+      "sources": [
+        "24_council_physics.png",
+        "25_council_launch.png",
+        "26_d20_serendipity.png"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "bytes": 306929,
+      "limit": 5000000,
+      "sha256": "a579f47ac1bb7c690e0426221854ff273d0abff462d9deb4a984d26c71e0f565"
+    },
+    {
+      "file": "ColdReturn_Card03_BattleCutscene - Y8 760 x 570.jpg",
+      "sources": [
+        "27_battle_cutscene.png"
+      ],
+      "width": 760,
+      "height": 570,
+      "bytes": 95934,
+      "limit": 2000000,
+      "sha256": "4b3631b066098ee0b87f481d59a62d5e3132a6bfede11b5e3e6a0424fc9dbc86"
+    }
+  ],
+  "checks": {
+    "dimensions": true,
+    "fileSizes": true,
+    "chroma444": true,
+    "diskParity": true
+  },
+  "edits": "Lanczos resize, blurred frame extensions, three complete frames per portrait."
+}

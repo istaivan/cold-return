@@ -1,0 +1,18 @@
+{
+    "file":  "psalms_49_kjv_64kb.mp3",
+    "source_url":  "https://archive.org/download/bible_kjv_19_psalms_1207_librivox/psalms_49_kjv_64kb.mp3",
+    "archive_org_identifier":  "bible_kjv_19_psalms_1207_librivox",
+    "work":  "King James Version, Psalms",
+    "section":  "Psalms 147 and 148",
+    "reader":  "LibriVox volunteer readers",
+    "librivox_public_domain_statement":  "All LibriVox recordings are in the public domain. The volunteer readers dedicated their readings to the public domain.",
+    "sha256":  "a6782bc6b60f621c81cf1138a6660e7bb847f528977edb512ac6a2a31d3ba0d6",
+    "passages":  [
+                     {
+                         "start_s":  null,
+                         "end_s":  null,
+                         "note":  "Inside this section. Start and end seconds were not marked.",
+                         "quote_id":  "q.snowwool"
+                     }
+                 ]
+}

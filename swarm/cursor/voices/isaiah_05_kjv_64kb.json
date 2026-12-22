@@ -1,0 +1,18 @@
+{
+    "file":  "isaiah_05_kjv_64kb.mp3",
+    "source_url":  "https://archive.org/download/isaiah_kjv_1107_librivox/isaiah_05_kjv_64kb.mp3",
+    "archive_org_identifier":  "isaiah_kjv_1107_librivox",
+    "work":  "King James Version, Isaiah",
+    "section":  "Chapters 13-15",
+    "reader":  "LibriVox volunteer readers",
+    "librivox_public_domain_statement":  "All LibriVox recordings are in the public domain. The volunteer readers dedicated their readings to the public domain.",
+    "sha256":  "69f47854a44776f4533bd07d0d807eb87f2fb441cf63abecea2d3a0e3a3212b5",
+    "passages":  [
+                     {
+                         "start_s":  null,
+                         "end_s":  null,
+                         "note":  "Inside this section. Start and end seconds were not marked.",
+                         "quote_id":  "q.lucifer"
+                     }
+                 ]
+}

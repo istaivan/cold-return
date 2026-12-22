@@ -1,0 +1,77 @@
+{
+  "marks": [
+    [
+      "08_launch",
+      86.499
+    ],
+    [
+      "09_orbit",
+      88.774
+    ],
+    [
+      "10_transfer",
+      91.689
+    ],
+    [
+      "11_species",
+      95.795
+    ],
+    [
+      "12_rival",
+      98.51
+    ],
+    [
+      "13_log",
+      110.028
+    ],
+    [
+      "19_comet",
+      116.399
+    ],
+    [
+      "14_adapt",
+      124.582
+    ],
+    [
+      "15_defense",
+      136.506
+    ],
+    [
+      "17_adapted",
+      168.733
+    ],
+    [
+      "16_battle",
+      175.022
+    ],
+    [
+      "18_result",
+      241.975
+    ],
+    [
+      "20_cold",
+      252.951
+    ]
+  ],
+  "frames": 5263,
+  "seconds": 366.789,
+  "realtime": true,
+  "campaigns": [
+    {
+      "seed": 515017486,
+      "result": "Victory",
+      "year": 1705,
+      "battles": 3,
+      "drafts": 10,
+      "approaches": 3
+    },
+    {
+      "seed": 3650248563,
+      "result": "Victory",
+      "year": 6146,
+      "battles": 2,
+      "drafts": 9,
+      "approaches": 3
+    }
+  ]
+}

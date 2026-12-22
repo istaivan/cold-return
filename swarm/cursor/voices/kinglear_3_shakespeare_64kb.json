@@ -1,0 +1,18 @@
+{
+    "file":  "kinglear_3_shakespeare_64kb.mp3",
+    "source_url":  "https://archive.org/download/kinglear_1209_librivox/kinglear_3_shakespeare_64kb.mp3",
+    "archive_org_identifier":  "kinglear_1209_librivox",
+    "work":  "William Shakespeare, King Lear (version 2)",
+    "section":  "Act 3",
+    "reader":  "LibriVox full cast",
+    "librivox_public_domain_statement":  "All LibriVox recordings are in the public domain. The volunteer readers dedicated their readings to the public domain.",
+    "sha256":  "5f371f9d3f31069ef3ecf0a7fab6c03e25a51dfc2a9160a8a4ad89516c7356f3",
+    "passages":  [
+                     {
+                         "start_s":  null,
+                         "end_s":  null,
+                         "note":  "Inside this section. Start and end seconds were not marked.",
+                         "quote_id":  "q.blowwinds"
+                     }
+                 ]
+}

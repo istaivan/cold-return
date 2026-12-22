@@ -1,0 +1,48 @@
+# --- gitrepadd ---
+# Measured rules. Files stay on disk; they are not deleted. See D:\DPS GitRepADD\GITREPADD_PLAYBOOK.md
+node_modules/
+dist-desktop/
+_out/
+**/Intermediate/
+**/Binaries/
+**/DerivedDataCache/
+**/Saved/
+**/.vs/
+__pycache__/
+*.zip
+*.exe
+*.7z
+*.mp4
+*.mov
+*.mp3
+*.ogg
+*.log
+*.partial
+*.partial-FAILED
+dist-v*/
+**/_capture*/
+**/_release*/
+**/_runtime*/
+**/_smoke*/
+**/_perf/
+**/DerivedData/
+.env
+.env.*
+*.pem
+id_rsa
+id_rsa.pub
+prior versions/
+back issues/
+back-issues/
+promo/v0.50/
+# --- end gitrepadd ---
+
+# --- cold return (Pylon jam repo) ---
+# Raw screencast captures exceed GitHub's 100 MB limit and stay on disk (promo/v*/session_raw.mkv is about 278 MB).
+*.mkv
+# Local agent scratch. The swarm/ record (board, mail, roadmap) is kept on purpose as honest context.
+.codex/
+# Workstation-wide DPS playbooks copied into this folder: they carry personal paths and an address, and are not game
+# code. Left out of the repo at Douglas's choice (2026-12-21, before the first Pylon commit); they stay on disk.
+_playbooks/
+# --- end cold return ---

@@ -1,0 +1,30 @@
+{
+    "file":  "juliuscaesar_03_shakespeare_64kb.mp3",
+    "source_url":  "https://archive.org/download/juliuscaesar_1002_librivox/juliuscaesar_03_shakespeare_64kb.mp3",
+    "archive_org_identifier":  "juliuscaesar_1002_librivox",
+    "work":  "William Shakespeare, Julius Caesar",
+    "section":  "Act III",
+    "reader":  "LibriVox full cast",
+    "librivox_public_domain_statement":  "All LibriVox recordings are in the public domain. The volunteer readers dedicated their readings to the public domain.",
+    "sha256":  "9b3a9fa35818fa288fb5dc0d2a40eb985afebfb2479bb07f3f7584cae2d812d6",
+    "passages":  [
+                     {
+                         "start_s":  null,
+                         "end_s":  null,
+                         "note":  "Inside this section. Start and end seconds were not marked.",
+                         "quote_id":  "q.havoc"
+                     },
+                     {
+                         "start_s":  null,
+                         "end_s":  null,
+                         "note":  "Inside this section. Start and end seconds were not marked.",
+                         "quote_id":  "q.northstar"
+                     },
+                     {
+                         "start_s":  null,
+                         "end_s":  null,
+                         "note":  "Inside this section. Start and end seconds were not marked.",
+                         "quote_id":  "q.evil"
+                     }
+                 ]
+}

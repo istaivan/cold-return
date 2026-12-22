@@ -1,0 +1,156 @@
+# Richard Lovelace|To Lucasta, Going to the Warres (1649)|https://www.gutenberg.org/ebooks/703
+farewell|Tell me not, Sweet, I am unkind, / That from the nunnery / Of thy chaste breast and quiet mind / To war and arms I fly.
+first|True, a new mistress now I chase, / The first foe in the field, / And with a stronger faith embrace / A sword, a horse, a shield.
+farewell|Yet this inconstancy is such / As thou too shalt adore. / I could not love thee, Dear, so much, / Loved I not Honour more.
+# Richard Lovelace|To Althea, from Prison|https://www.poetryfoundation.org/poems/44657/to-althea-from-prison
+exile|Stone walls do not a prison make, / Nor iron bars a cage.
+# Richard Lovelace|To Lucasta, Going beyond the Seas|https://www.gutenberg.org/ebooks/66619
+farewell|But I’ll not sigh one blast or gale / To swell my sail.
+# Thomas Heywood|The Fair Maid of the West|https://www.gutenberg.org/ebooks/67267
+first|A gallant ship, and wondrous proudly trimmed, / Well caulked, well tackled, every way prepared.
+loss|Here, then, our mourning for a season end.
+fog|Venture to sea, though weak.
+# Benjamin Franklin|The Way to Wealth|https://www.gutenberg.org/ebooks/40236
+time|Lost time is never found again.
+command|Drive thy business, let not that drive thee.
+stores|Keep thy shop, and thy shop will keep thee.
+# Benjamin Franklin|Poor Richard in The Way to Wealth|https://www.gutenberg.org/ebooks/48138
+damage|A small leak will sink a great ship.
+stores|Beware of little expences.
+labor|Sloth makes all things difficult, but industry all easy.
+# Benjamin Franklin|Letters and Poor Richard|https://fi.edu/en/science-and-education/benjamin-franklin/famous-quotes
+cost|There never was a good war or a bad peace.
+fog|Look before, or you’ll find yourself behind.
+command|Well done is better than well said.
+# John Arbuthnot|The History of John Bull|https://www.gutenberg.org/ebooks/2643
+cost|What is twenty-two poor years towards the finishing a lawsuit?
+stores|Law is a bottomless pit.
+first|John naturally loved rough play.
+# John Wilmot, Earl of Rochester|A Satyr Against Reason and Mankind|https://www.gutenberg.org/ebooks/44891
+fog|Reason, which fifty Times for one does err.
+command|Those Creatures are the wisest, who attain / By surest Means, the Ends at which they aim.
+# Alexander Pope|An Essay on Criticism|https://www.gutenberg.org/ebooks/7409
+fog|A little learning is a dangerous thing.
+command|To err is human, to forgive, divine.
+first|For fools rush in where angels fear to tread.
+# Jonathan Swift|The Battle of the Books, Preface|https://www.gutenberg.org/ebooks/623
+fog|Satire is a sort of glass, wherein beholders do generally discover everybody’s face but their own.
+# Fanny Chamberlain|Letter to Lawrence, 1 January 1852|https://www.gdg.org/Research/People/Chamberlain/dtluv.html
+farewell|I am sitting now at the same window where we sat together all that night.
+# Joshua L. Chamberlain|Letter to Fanny from Petersburg, June 1864|https://www.civilwarmed.org/chamberlain/
+farewell|To know and love you makes life and death beautiful.
+loss|But my mind and heart are at peace.
+# Oliver Cromwell|Letter to the General Assembly of the Kirk of Scotland, 1650|https://www.olivercromwell.org/Cromwelliana_Archive/1986.pdf#page=17
+fog|Think it possible you may be mistaken.
+# Psalm 68, recalled by Oliver Cromwell|Dunbar, 1650, as reported by Hodgson|https://upload.wikimedia.org/wikipedia/commons/4/48/Oliver_Cromwell%27s_letters_and_speeches_-_with_elucidations_%28IA_olivercromwellsl03cromiala%29.pdf#page=65
+command|Let God arise, let His enemies be scattered.
+# Ulysses S. Grant|Terms at Fort Donelson, 1862|https://www.gutenberg.org/ebooks/4367
+command|No terms except an unconditional and immediate surrender can be accepted.
+# William T. Sherman|To the authorities of Atlanta, 1864|https://www.gutenberg.org/ebooks/5853
+cost|War is cruelty, and you cannot refine it.
+# William Shakespeare|Henry V|100
+first|Once more unto the breach, dear friends, once more.
+first|In peace there’s nothing so becomes a man as modest stillness and humility.
+command|Stiffen the sinews, summon up the blood.
+command|The game’s afoot.
+loss|He that outlives this day, and comes safe home, will stand a tip-toe when this day is named.
+first|All things are ready, if our minds be so.
+command|We are but warriors for the working-day.
+farewell|For he to-day that sheds his blood with me shall be my brother.
+# William Shakespeare|Hamlet|100
+time|The readiness is all.
+fog|There are more things in heaven and earth, Horatio, than are dreamt of in your philosophy.
+fog|I could be bounded in a nutshell and count myself a king of infinite space.
+damage|When sorrows come, they come not single spies, but in battalions.
+cost|The time is out of joint.
+command|Give every man thy ear, but few thy voice.
+fog|Give thy thoughts no tongue.
+command|The play’s the thing wherein I’ll catch the conscience of the king.
+loss|The rest is silence.
+farewell|Good night, sweet prince, and flights of angels sing thee to thy rest.
+# William Shakespeare|Macbeth|100
+fog|False face must hide what the false heart doth know.
+time|Come what come may, time and the hour runs through the roughest day.
+cost|Blood will have blood.
+damage|We have scotch’d the snake, not kill’d it.
+command|We fail! But screw your courage to the sticking-place, and we’ll not fail.
+command|I will not yield.
+loss|Out, out, brief candle!
+time|Tomorrow, and tomorrow, and tomorrow, creeps in this petty pace from day to day.
+# William Shakespeare|The Tempest|100
+exile|Hell is empty, and all the devils are here.
+loss|Full fathom five thy father lies.
+fog|What’s past is prologue.
+command|The rarer action is in virtue than in vengeance.
+time|Our revels now are ended.
+farewell|We are such stuff as dreams are made on.
+# William Shakespeare|Julius Caesar|100
+fog|Men at some time are masters of their fates.
+command|The fault, dear Brutus, is not in our stars, but in ourselves.
+time|There is a tide in the affairs of men.
+first|Cowards die many times before their deaths.
+loss|The valiant never taste of death but once.
+cost|The evil that men do lives after them.
+command|Yond Cassius has a lean and hungry look.
+fog|He thinks too much. Such men are dangerous.
+# William Shakespeare|King Lear|100
+exile|Nothing will come of nothing.
+command|Have more than thou showest, speak less than thou knowest.
+damage|The worst is not so long as we can say, this is the worst.
+cost|As flies to wanton boys are we to the gods.
+loss|I am a man more sinned against than sinning.
+# John Milton|Paradise Lost|26
+exile|The mind is its own place, and in itself can make a Heaven of Hell, a Hell of Heaven.
+command|Better to reign in Hell than serve in Heaven.
+command|Who overcomes by force hath overcome but half his foe.
+cost|For what can war but endless war still breed?
+loss|All is not lost.
+first|To reign is worth ambition though in Hell.
+fog|The world was all before them, where to choose their place of rest.
+# King James Bible|Ecclesiastes 3|10
+time|To every thing there is a season, and a time to every purpose under the heaven.
+cost|A time of war, and a time of peace.
+loss|A time to weep, and a time to laugh.
+damage|A time to break down, and a time to build up.
+farewell|A time to embrace, and a time to refrain from embracing.
+# King James Bible|Ecclesiastes 9|10
+time|The race is not to the swift, nor the battle to the strong.
+command|Wisdom is better than weapons of war.
+labor|Whatsoever thy hand findeth to do, do it with thy might.
+# King James Bible|Proverbs|10
+fog|Pride goeth before destruction, and an haughty spirit before a fall.
+command|For by wise counsel thou shalt make thy war.
+labor|Go to the ant, thou sluggard.
+command|The horse is prepared against the day of battle.
+stores|Better is little with the fear of the LORD than great treasure and trouble therewith.
+stores|The rich ruleth over the poor, and the borrower is servant to the lender.
+# King James Bible|Psalms|10
+fog|I will lift up mine eyes unto the hills, from whence cometh my help.
+loss|They that sow in tears shall reap in joy.
+damage|He healeth the broken in heart, and bindeth up their wounds.
+exile|How shall we sing the LORD’s song in a strange land?
+first|Deep calleth unto deep.
+time|So teach us to number our days, that we may apply our hearts unto wisdom.
+# King James Bible|Isaiah|10
+cost|Nation shall not lift up sword against nation, neither shall they learn war any more.
+cost|They shall beat their swords into plowshares, and their spears into pruninghooks.
+fog|Watchman, what of the night?
+exile|They shall mount up with wings as eagles.
+# King James Bible|Matthew|10
+cost|All they that take the sword shall perish with the sword.
+command|A city that is set on an hill cannot be hid.
+damage|Every kingdom divided against itself is brought to desolation.
+stores|Where your treasure is, there will your heart be also.
+# King James Bible|Job|10
+fog|Canst thou bind the sweet influences of Pleiades, or loose the bands of Orion?
+first|Where wast thou when I laid the foundations of the earth?
+time|Man that is born of a woman is of few days, and full of trouble.
+exile|Upon earth there is not his like, who is made without fear.
+# King James Bible|1 Corinthians|10
+fog|For now we see through a glass, darkly.
+first|If the trumpet give an uncertain sound, who shall prepare himself to the battle?
+command|Watch ye, stand fast in the faith, quit you like men, be strong.
+# King James Bible|Revelation|10
+first|And there was war in heaven.
+exile|And I saw a new heaven and a new earth.
+time|That there should be time no longer.

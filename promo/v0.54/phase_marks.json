@@ -1,0 +1,94 @@
+{
+  "marks": [
+    [
+      "26_d20_serendipity",
+      3.508
+    ],
+    [
+      "21_council_leader",
+      9.249
+    ],
+    [
+      "22_council_host",
+      15.126
+    ],
+    [
+      "23_council_crew",
+      32.643
+    ],
+    [
+      "24_council_physics",
+      56.276
+    ],
+    [
+      "25_council_launch",
+      85.011
+    ],
+    [
+      "08_launch",
+      92.284
+    ],
+    [
+      "09_orbit",
+      94.134
+    ],
+    [
+      "10_transfer",
+      96.799
+    ],
+    [
+      "11_species",
+      100.555
+    ],
+    [
+      "12_rival",
+      103.087
+    ],
+    [
+      "13_log",
+      114.094
+    ],
+    [
+      "20_cold",
+      195.344
+    ],
+    [
+      "14_adapt",
+      203.093
+    ],
+    [
+      "15_defense",
+      315.308
+    ],
+    [
+      "17_adapted",
+      350.852
+    ],
+    [
+      "16_battle",
+      358.71
+    ],
+    [
+      "27_battle_cutscene",
+      365.346
+    ],
+    [
+      "18_result",
+      422.694
+    ]
+  ],
+  "frames": 11214,
+  "seconds": 426.02167797088623,
+  "wall": 426.118,
+  "realtime": true,
+  "campaigns": [
+    {
+      "seed": 3000032577,
+      "result": "Victory",
+      "year": 8673,
+      "battles": 3,
+      "drafts": 9,
+      "approaches": 3
+    }
+  ]
+}

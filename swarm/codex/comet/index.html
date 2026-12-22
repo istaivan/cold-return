@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cold Return • Comet observatory</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ice:#8de9ee;--fire:#ff966c;--paper:#fff6df;--line:#29445c}
+body{background:#040c17;color:#d2e2ed;margin:0;font:16px/1.52 "Segoe UI",sans-serif}
+main{max-width:1340px;padding:26px 32px 48px;margin:auto}
+header,.row,section{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{justify-content:space-between;margin:12px 0 23px}
+small,.meta,label,output{font:700 14px/1.4 Consolas,monospace;color:var(--ice);letter-spacing:1.3px;text-transform:uppercase}
+.meta:before{content:"";width:35px;height:3px;display:inline-block;background:var(--fire);margin:0 11px 4px 0}
+h1,h2,h3{margin:0;color:var(--paper);font-family:"Arial Black",Arial,sans-serif;letter-spacing:-.04em}
+h1{font-size:clamp(32px,4vw,54px);line-height:1.12;margin-top:6px}
+h2{font-size:24px} h3{font-size:19px;margin-top:4px}
+button{background:#12263a;border:1px solid #365773;padding:10px 16px;color:var(--paper);font:700 14px "Segoe UI",sans-serif;cursor:pointer;border-radius:4px}
+button:hover,button:focus-visible,button[aria-pressed=true]{border-color:var(--ice);color:var(--ice);background:#143749}
+canvas{display:block;width:100%;height:auto;background:#030c19}
+figure{margin:0;border:1px solid var(--line);background:#0b1b2e;overflow:hidden;border-radius:8px}
+figcaption{padding:18px 24px;border-top:1px solid var(--line)}
+input{flex:1;accent-color:var(--fire);min-width:125px}
+output{color:var(--paper);font-size:20px;min-width:100px}
+#flux{min-width:195px}
+p{margin:5px 0 0;color:#b8d0df}
+.grid{display:grid;gap:25px;grid-template-columns:repeat(4,1fr);margin:27px 0}
+section{border-top:1px solid var(--line);padding-top:21px;margin:27px 0}
+section div:first-child{flex:1;min-width:260px}
+img{width:86px;height:78px;object-fit:contain}
+a{color:var(--ice)}footer{font-size:14px;color:#92adc2}
+@media(max-width:850px){main{padding:18px}.grid{grid-template-columns:1fr 1fr}#flux{min-width:auto}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}button{padding:9px}img{width:60px}}
+</style>
+<main>
+<header><div><div class="meta">Cold Return &nbsp; / &nbsp; Field science</div><h1>When the ice wakes</h1></div>
+<div class="row"><button id="labels" aria-pressed="true">Labels</button><button id="motion">Pause</button></div></header>
+<figure>
+<canvas width="1280" height="560" aria-label="A dark, two-lobed comet illuminated from the left. Dust jets fan toward the light, a blue ion tail points away and a broad gold tail bends below it."></canvas>
+<figcaption><div class="row"><label for="distance">Solar distance</label><output id="au" for="distance"></output>
+<input type="range" min="0.8" max="10" step="0.1" value="1.4" id="distance"><small id="flux"></small></div>
+<p id="explain"></p></figcaption>
+</figure>
+<div class="grid">
+<article><small>01 / Sublimation</small><h3>Ice skips the liquid phase</h3><p>Sunlight warms the nucleus. Escaping gas can lift dust from active patches. Reflected sunlight picks out thin fans of grains above the surface.</p></article>
+<article><small>02 / Coma</small><h3>A temporary atmosphere</h3><p>Gas and grains spread around the nucleus. On comet 67P, Rosetta saw surface ice appear and disappear as one region turned through night and day.</p></article>
+<article><small>03 / Ions</small><h3>The solar wind takes over</h3><p>Sunlight can strip electrons from gas molecules. The solar wind carries charged particles away from the Sun, forming a nearly straight tail.</p></article>
+<article><small style="color:#ffd397">04 / Dust</small><h3>Grains keep moving</h3><p>Released dust retains orbital motion. Radiation pressure pushes the grains outward at different rates. Their paths can form a broad, curved tail.</p></article>
+</div>
+<section><div><h2>Instrument sounds</h2><p>Optional synthesized cues for the flight console. Silence until you select one.</p></div>
+<div class="row" id="cues"></div></section>
+<section><div><h2>Frost studies</h2><p>Four model-grown crystals for trait cards. These are decorative and do not depict observed comet ice.</p></div>
+<img alt="Sectored plate" src="assets/frost-0.png"><img alt="Stellar arms" src="assets/frost-1.png"><img alt="Fernlike dendrite" src="assets/frost-2.png"><img alt="Broad stellar" src="assets/frost-5.png"></section>
+<footer>Illustrative single-Sun model. Nucleus enlarged, time compressed, intensities and colors chosen for clarity. A change in distance updates the illustration immediately. 
+<a href="https://science.nasa.gov/solar-system/comets/facts/">NASA comet facts</a> ·
+<a href="https://science.nasa.gov/learn/basics-of-space-flight/chapter1-3/">NASA on the two tails</a> ·
+<a href="https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Rosetta_reveals_comet_s_water-ice_cycle">ESA Rosetta observations</a></footer>
+</main>
+<script src="comet.js"></script>
+<script>
+const el=id=>document.getElementById(id)
+const view=CometView(document.querySelector('canvas'))
+let moving=!matchMedia('(prefers-reduced-motion: reduce)').matches,time=0,previous=0,loaded=false
+function update(){
+  const au=Number(el('distance').value), a=view.activity(au)
+  el('au').textContent=au.toFixed(1)+' AU'
+  el('flux').textContent=(100*a.flux).toFixed(1)+'% of Earth sunlight'
+  el('explain').textContent=au>6?'Far from the Sun, water ice is quiet. More volatile ices such as CO can still drive activity.':
+    au>3?'As the comet approaches, more sunlight reaches each square metre. Gas from volatile ices can carry fine dust away.':
+    'Move the comet farther out to dim the jets. Doubling its distance cuts the incident sunlight to one quarter.'
+  el('motion').textContent=moving?'Pause':'Resume'
+  if(loaded)view.draw(time,au,el('labels').ariaPressed==='true')
+}
+function tick(now){
+  if(!moving)return
+  if(now-previous>=33){time+=Math.min(.08,(now-previous)/1000);previous=now;view.draw(time,+el('distance').value,el('labels').ariaPressed==='true')}
+  requestAnimationFrame(tick)
+}
+el('distance').oninput=update
+el('motion').onclick=()=>{moving=!moving;update();if(moving&&loaded)requestAnimationFrame(tick)}
+el('labels').onclick=e=>{const b=e.currentTarget;b.ariaPressed=String(b.ariaPressed!=='true');update()}
+let playing
+for(const name of ['survey','vent-open','grains','fracture','ion-lock','contact','frost','return']){
+  const b=document.createElement('button')
+  b.textContent='▶ '+name.replace('-',' ')
+  b.onclick=async()=>{
+    if(playing){playing.sound.pause();playing.button.ariaPressed='false';if(playing.button===b){playing=null;return}}
+    const sound=new Audio('assets/'+name+'.wav')
+    sound.volume=.42
+    playing={button:b,sound}
+    b.ariaPressed='true'
+    sound.onended=sound.onerror=()=>{if(playing?.sound===sound){b.ariaPressed='false';playing=null}}
+    try{await sound.play()}catch{sound.onerror()}
+  }
+  el('cues').appendChild(b)
+}
+view.ready.then(()=>{loaded=true;update();window.checks={comet:view.selfCheck()};if(moving)requestAnimationFrame(tick)})
+</script></html>

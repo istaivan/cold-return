@@ -1,0 +1,106 @@
+GAME JAM WEBSITE STARTS BELOW:
+Skip to main content
+itch.ioitch.io logo
+Browse
+Winter Sale 2026
+Developer Logs
+Jams
+Dashboard
+Feed99 new
+Community
+Search for games, jams, tags or creators
+
+
+exedexes1
+
+Winter GenJam 2026
+Hosted by hypolayer
+67
+Joined
+24
+Entries
+OverviewSubmissionsCommunity3Submission feed
+Submissions open from December 18th 2026 at 9:00 PM to December 24th 2026 at 7:00 AM
+Submissions due in
+3
+days
+8
+hours
+32
+minutes
+3
+seconds
+or Leave jam
+Theme: snowball
+
+Interpret the theme however you like! If you are approaching it in a way that may not be obvious, please include that it's theme-related in your description.
+
+An AI-enabled jam where anything that can be hosted on a browser is fair game: scenes, sites, procgen art, one-man games, video games. We'll check out everything and feature the lucky winners on our website!
+
+Created by an ex-gamejammer, hypolayer is an open-source project that treats LLMs like source code, and provides the tooling on top of git to use it that way. No subscriptions or other funny business involved. We're hosting this because we love the creativity and appreciate the hard work that go into hackathons and gamejams like this, and hope to host many more in the future.
+
+Join our Discord to ask questions, find teammates and hear the latest on the Winter GenJam 2026!
+
+https://discord.gg/WAn7CkQ6t
+
+Rules
+
+The theme is announced when the jam opens, but if you're not worried about placement you can build whatever you want. Every valid submission is listed here.
+To win prize money you must make your commits with pylon so your context is part of the entry -- that is what we call a 'valid' submission.
+There is a $250 prize pool given we receive at least 10 valid submissions from 10 different people!
+
+Place	Prize
+1st	$125
+2nd	$75
+3rd	$30
+4th	$10
+5th	$10
+
+
+Hope to see you soon!
+
+WEBSITE ENDS HERE
+
+USER IDEAS ARE BELOW
+Game should be about two civilizations, the solar systems and setup are never the same
+- player plays a rogue dwarf planet in the random system's Kuiper belt
+- realistic multi millenia war between the dwarf planet sending SNOWBALLS (spore comets or other projectiles) like the Klendathu wiped out Rio de Janeiro in Star ship troopers
+- late game they fight real space battles.
+- early to mid game they lob SNOWBALLS by diverting comets at each other
+- the biological weapons have mutational consequences on the species
+- so the species could mutate to have plusses or minuses to various combat strategies
+- these could be deckbuilder choices how it accidentally shakes out positive or negative, each snowball impact is a card choice
+- after the card phase the civs lob the next snowballs or start expanding out into space
+- the expanding out into space is kind of normal 4X stuff but interplanetary scale getting out to their "Pluto equivalent"
+- the Kuiper or Oort dwarf planet is like a random 1X to 12X as far from the inner planet defending as their "Pluto distance"
+- the inner planet can be as close in as their Venus or as far out as their halfway between Mars and Jupiter or even be a Triton size moon of Saturn or Uranus
+- so we have realistic orbital mechanics and physics its going to be like Kerbal Space PRogram roughly like lobbing these comets but the player doesn't have to think it that hard
+- player doesn't really aim the game does it but the detail of the game's solutions is like NASA-level when it Presents what it on-rails figures out for the player
+- so its like Edutainment on types of bio-weapon or mass-driver or molten lava or gas weapons and the species have intrinsic weaknesses or strengths
+- another whole aspect is how do the species even figure it out, how is their fog of war or comms, are their spies? all realistically done
+- obviously the bio stuff can't be more accurate than the guardrails on AI right now. Therefore in the whole game, assume the player isn't seriously doing biochemistry
+- therefore in the foregoing assume we're pretending a little like Maverick : top gun 2 made some military things a little fake
+- therefore keep the light spirit that it's a game but it teaches some real, and quite diverse, genuine infotainment science just not restricted-level intel info
+- as usual use douglas p Stoothoff or doug stoothoff's sense of humor in his entire lyrical texts in mystic adventure texts in the desktop on C:
+- in the foregoing keep it respectable to people per the game jam rules, adhere to the jam rules in all ways and carefully document how, in the splash system
+- use the standard music display system in dps phaser games pipelines but in a unique way aesthetically that fits this game
+- in the foregoing do the same for the splash screen with the familiar navigational dots and the last splash screen has the usual line count of how many lines of each programming language
+- therefore in the foregoing this is the usual dps phaser games pipeline with UE5+WBT+polyitch+polyasset+full promo deck with the playthrough video
+- every version update does the full promo deck and the struggle to make the playthrough video simulate a human player who honestly uses all the features and tries to win, is counting itself as an additional insight on the game structure and should be used for its own improvement pass on the game structure, each version cycle before shipping the final four zips, and the Electron windows EXE last.
+- with the music display system use at least 100 nonvocal, nonpolitical Douglas P. Stoothoff or Doug Stoothoff music tracks from C:\ drive
+- in the foregoing include 200 public domain MIDI tracks in the now-established way of playing them and seeking out on the internet for fresh public domain sources of these MIDIs
+- in the foregoing all these music pieces are selected to fit the game's plot after that plot is established
+- model asteroid fields accurately and they will be at the random distances
+- the star system can be any kind of odd star variant or multiple stars out to like 5-stars in one system
+- the star system can have odd limitations on the habitable zone, tidal variatons
+- the star systems planets can be any type, and any moons situation with each planet
+- the same goes right out to the Kuiper belt and Oort cloud, very random stuff
+- there are rarely advanced extraterrestrials for extra easter egg sauce in the game
+- the time scale is genuine so it could be very slow so we need a stellaris style set of being able to fast forward 10x 100x 1000x in years and such to get the comets closer\
+- obviously in the foregoing as a shorthand the civs will get more advanced in their tech tree lets automate tech advances but the player can sometimes influence it
+= the same with improvements and outposts in space like space stations, if the player hits fast forward it implies autopilot and the governors are fairly smart on both sides
+- so they can build space fleets and stuff, the usual things, mining, ways it can be exotic or unlock things, usual 4X fare. take inspiration from some existing things noninfringingly
+- remember things are usually but need not be in the plane of the ecliptic especially the comets!
+- therefore even the stars and planets can have exotic above/below orbits
+- we'll need exotic visual representations in 3D of the living creatures in the game, that make sense for the planet types based on exobiology as we know it in real life
+- and obviously exobiological inspirations from harsh environments on real Earth are welcome here

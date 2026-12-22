@@ -1,0 +1,134 @@
+{
+  "marks": [
+    [
+      "26_d20_serendipity",
+      13.945
+    ],
+    [
+      "35_farwatch",
+      19.042
+    ],
+    [
+      "32_starbase",
+      24.106
+    ],
+    [
+      "28_council_style",
+      26.799
+    ],
+    [
+      "22_council_host",
+      34.361
+    ],
+    [
+      "21_council_leader",
+      40.106
+    ],
+    [
+      "23_council_crew",
+      72.871
+    ],
+    [
+      "24_council_physics",
+      89.329
+    ],
+    [
+      "25_council_launch",
+      101.914
+    ],
+    [
+      "08_launch",
+      110.437
+    ],
+    [
+      "09_orbit",
+      112.904
+    ],
+    [
+      "10_transfer",
+      115.965
+    ],
+    [
+      "11_species",
+      120.399
+    ],
+    [
+      "12_rival",
+      123.236
+    ],
+    [
+      "13_log",
+      135.546
+    ],
+    [
+      "36_lucasta",
+      137.176
+    ],
+    [
+      "33_stratagem",
+      148.44
+    ],
+    [
+      "20_cold",
+      152.169
+    ],
+    [
+      "30_ground_zero",
+      163.446
+    ],
+    [
+      "31_shockwave",
+      164.903
+    ],
+    [
+      "14_adapt",
+      165.427
+    ],
+    [
+      "15_defense",
+      176.541
+    ],
+    [
+      "17_adapted",
+      202.461
+    ],
+    [
+      "37_flightdeck",
+      214.432
+    ],
+    [
+      "38_hologram",
+      215.508
+    ],
+    [
+      "16_battle",
+      221.994
+    ],
+    [
+      "27_battle_cutscene",
+      230.275
+    ],
+    [
+      "34_sectors",
+      247.102
+    ],
+    [
+      "18_result",
+      395.075
+    ]
+  ],
+  "frames": 7594,
+  "seconds": 398.3517518043518,
+  "wall": 398.522,
+  "realtime": true,
+  "campaigns": [
+    {
+      "seed": 1390558616,
+      "result": "Defeat",
+      "year": 2282,
+      "battles": 4,
+      "drafts": 14,
+      "approaches": 3
+    }
+  ]
+}

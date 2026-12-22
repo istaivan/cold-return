@@ -1,0 +1,32 @@
+{
+  "name": "cold-return",
+  "productName": "Cold Return",
+  "version": "0.58.0",
+  "description": "A winter war between two civilizations, measured in comet flights.",
+  "author": "Douglas P. Stoothoff",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable dir --x64",
+    "verify:asar": "node tools/win/verify_asar.cjs"
+  },
+  "devDependencies": {
+    "@electron/asar": "3.4.1",
+    "electron": "43.8.13",
+    "electron-builder": "26.18.0",
+    "playwright-core": "^1.56.0"
+  },
+  "build": {
+    "appId": "com.stoothoff.coldreturn",
+    "productName": "Cold Return",
+    "copyright": "(c) 2026 Douglas P. Stoothoff",
+    "directories": { "output": "dist-desktop", "buildResources": "build" },
+    "files": ["desktop/**", "live/**", "VERSION", "package.json"],
+    "asar": true,
+    "win": { "target": ["portable", "dir"], "icon": "build/icon.ico", "requestedExecutionLevel": "asInvoker" },
+    "portable": { "artifactName": "ColdReturn-v${version}-win64.exe" }
+  }
+}

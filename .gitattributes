@@ -1,0 +1,2 @@
+# Keep every file byte-exact: sources mix CRLF and LF, and MIDI and Wasm hashes are checked.
+* -text

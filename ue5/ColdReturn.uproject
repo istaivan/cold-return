@@ -1,0 +1,7 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.8",
+  "Category": "Games",
+  "Description": "Cold Return - UE5 native twin of the orbit solver (byte-identical C99 source to the browser's wasm32 build). (c) 2026 Douglas P. Stoothoff.",
+  "Modules": [{ "Name": "ColdReturn", "Type": "Runtime", "LoadingPhase": "Default" }]
+}

@@ -1,0 +1,18 @@
+{
+    "file":  "revelation_08_kjv_64kb.mp3",
+    "source_url":  "https://archive.org/download/revelation_mp_librivox/revelation_08_kjv_64kb.mp3",
+    "archive_org_identifier":  "revelation_mp_librivox",
+    "work":  "King James Version, Revelation",
+    "section":  "Chapter 8",
+    "reader":  "Mark Penfold",
+    "librivox_public_domain_statement":  "All LibriVox recordings are in the public domain. The volunteer readers dedicated their readings to the public domain.",
+    "sha256":  "1e01d2374f878eb11698074cb37b41b96607ae3d4ccbcd3c749e4d049e444276",
+    "passages":  [
+                     {
+                         "start_s":  null,
+                         "end_s":  null,
+                         "note":  "Inside this section. Start and end seconds were not marked.",
+                         "quote_id":  "q.wormwood"
+                     }
+                 ]
+}

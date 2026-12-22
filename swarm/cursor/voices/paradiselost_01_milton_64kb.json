@@ -1,0 +1,30 @@
+{
+    "file":  "paradiselost_01_milton_64kb.mp3",
+    "source_url":  "https://archive.org/download/paradise_lost_08083_librivox/paradiselost_01_milton_64kb.mp3",
+    "archive_org_identifier":  "paradise_lost_08083_librivox",
+    "work":  "John Milton, Paradise Lost (1667 text)",
+    "section":  "Book One, Part 1",
+    "reader":  "LibriVox readers; catalog summary by Caeristhiona",
+    "librivox_public_domain_statement":  "All LibriVox recordings are in the public domain. The volunteer readers dedicated their readings to the public domain.",
+    "sha256":  "1e512088a291b916e4700fd1a1614e4981d6ec0e77ff151916195c2e3786fa83",
+    "passages":  [
+                     {
+                         "start_s":  null,
+                         "end_s":  null,
+                         "note":  "Inside this section. Start and end seconds were not marked.",
+                         "quote_id":  "q.reign"
+                     },
+                     {
+                         "start_s":  null,
+                         "end_s":  null,
+                         "note":  "Inside this section. Start and end seconds were not marked.",
+                         "quote_id":  "q.ownplace"
+                     },
+                     {
+                         "start_s":  null,
+                         "end_s":  null,
+                         "note":  "Inside this section. Start and end seconds were not marked.",
+                         "quote_id":  "q.alllost"
+                     }
+                 ]
+}

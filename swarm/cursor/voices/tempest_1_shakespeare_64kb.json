@@ -1,0 +1,18 @@
+{
+    "file":  "tempest_1_shakespeare_64kb.mp3",
+    "source_url":  "https://archive.org/download/tempest_1002_librivox/tempest_1_shakespeare_64kb.mp3",
+    "archive_org_identifier":  "tempest_1002_librivox",
+    "work":  "William Shakespeare, The Tempest",
+    "section":  "Act I",
+    "reader":  "LibriVox full cast. Catalog summary by Karen Savage. Named in the cast list fetched with this item: Great Plains; hefyd; Nathan",
+    "librivox_public_domain_statement":  "All LibriVox recordings are in the public domain. The volunteer readers dedicated their readings to the public domain.",
+    "sha256":  "9905571aa249842d7bc1ae8b614f1659b4bd92f9610569e85ac1d3623956a1d7",
+    "passages":  [
+                     {
+                         "start_s":  null,
+                         "end_s":  null,
+                         "note":  "Inside this section. Start and end seconds were not marked.",
+                         "quote_id":  "q.hellempty"
+                     }
+                 ]
+}

@@ -1,0 +1,791 @@
+{
+  "inputs": {
+    "01_title.png": "794e8dcb009513e4a25e1e4e7f6b0beb2b71bf65414aa5606b930e58bacc360e",
+    "02_hero.png": "4231a1a2ead4f9f95f31d250c8ac36934f72c1acd7f93a4627fad6da1b04f756",
+    "03_brief.png": "8d3e68caad3a487688741dee7a096e347a15e6aef1a63b1475b5a186c5685430",
+    "04_brief.png": "782a35ed6d399e5ae9fd19059cdbaa0d4bb8a3627c1ad811a424e69045d45cad",
+    "05_brief.png": "a41a4c671ca0f44db3ff5d8632e8235dc8cded6bc4f37b275e04b31df2ce876b",
+    "06_brief.png": "a6c5a10fed2b61a89cc6eb88990ee29156d800ae1b815c75f9b5117ac912e80a",
+    "07_brief.png": "0022c9c1f9ea4eeb93b560e940495488d10156bfa15890761a7321f739308dbe",
+    "08_launch.png": "702a2258a8aef0d9fb50882b13ab769c47d669d29b415aa302a39c408a9ecc30",
+    "09_orbit.png": "52cfc0c9761a46d4285cb65ab1a0ae3cd91c2d2c354ff39b4853fa323d0ae908",
+    "10_transfer.png": "f5b48f94909102a52dcc687d3de24bafb8a7f7d1a8e686601227fab472b5fc93",
+    "11_species.png": "fc5c11fcc4fb66f169010ee5cc17c9cd3e355aa6187b6139df90a92962bfb800",
+    "12_rival.png": "57846623687a92caf0dbb2e503b4a52fba6e2cc565d75978c3e9c6f0c6e170b6",
+    "13_log.png": "1722e39e32fc7553029e294547dcc349ad130c68c5973b6dbf0c882044c1dbfc",
+    "14_adapt.png": "bfc5eb6c58ca84d6b3a6f228a47180b47037496a082f53d2ea30ede09ded3371",
+    "15_defense.png": "637bc3c17b173bd5787dd9f6ab41aef5b01890068339df2443f3960b16de2481",
+    "16_battle.png": "d6d79597efd2d8d4061af027c397a64c0fc3fb3514d5f673f84014c661883f88",
+    "17_adapted.png": "a0fae836a76b495e2e4e2ececcc02391bab64d29ea1610cdf97fb4267997a7a3",
+    "18_result.png": "0b13851526a1e26b4e83d0dda4046e3dba2098f58f02383cd6ae45201aa6f653",
+    "20_cold.png": "3113f9b3762587b06476e3d437da08a98a9124b211164c3016db32ebedfe97ae",
+    "21_council_leader.png": "2e44880e79515f866fd8bc57a36a79c65117984c9772a96c442d63bc5e38dfb4",
+    "23_council_crew.png": "ead1d09e8841cd10002b0f4e12acc2f0df3b3dc94fd8b34487efd143f4585761",
+    "24_council_physics.png": "da93f08f43070dc0a3e98e0e375f804df7259ce28807788005a9902dd1853de9",
+    "25_council_launch.png": "c3ff30ed9e8929b257e56e7650999cb15eb9b38eb92f87f54db545dfc39c120a",
+    "26_d20_serendipity.png": "fda42341362542e9102b0e3d3da805dd64dcb7aff5fa84f2da27644b61bd5ef9",
+    "27_battle_cutscene.png": "e78f083fe2090cd4bdedfd382d3f955cabc622b93e4f6c2fbf5810acb9a06149",
+    "30_ground_zero.png": "62363820f7bac16278b6028b97f51595d0ddd5e63df212835c89bc020b006894",
+    "31_shockwave.png": "24679f009772896b62d27b30b8804b25c1ce61ae1ccd914c2593bb7e67232dfb",
+    "32_starbase.png": "51bc04369123b67e1abbeb7a3eb0beee055e8e88893dde25fa253dd63ea7ab8c",
+    "33_stratagem.png": "2f7fc267f6702b06f4c143cc4c8ac40ac82f273a6edcd29107f424893c79be62",
+    "34_sectors.png": "26790cd124ea16a068639b81ef24eef455bc1dc6d3a1b450b13af4646b0742b7",
+    "35_farwatch.png": "d8f93b73423934bc771d84fb60abded6a4911c6219f42b6789d0f344d72eee14",
+    "36_lucasta.png": "6d6ef9453298e10dfa91be7e753260ed3cb4404217b636289c6b94ce46749797",
+    "37_flightdeck.png": "408d7b5a626c69e9df8dbd4d2f7064d30026fa273003447fcd548910cfd7ac51",
+    "38_hologram.png": "974915199b80a2d3bf8dbeb020d688ab76a1ef5f834fc160d51d5e52d134e9b1",
+    "39_stray.png": "b0633777aca873e4523022fba7a1348392ab85262aa973e21f6b7d3bcf80476c",
+    "40_stray_moon_staged.png": "ef12efc50e399cb24a7c45d95ae977a8a44722d23629d415679bcdd82e928a6a",
+    "41_stray_giant_staged.png": "c3c3c2c736c9ca27c104dafed6f3d61eb00f3543ee77facc5194a9b02f241aca",
+    "42_stray_extinction_staged.png": "364f6376fe2598210f52bd4c13c238771f8182839fd7432ca71bd6f6ea9e9274"
+  },
+  "gameplay": [
+    "08_launch.png",
+    "09_orbit.png",
+    "10_transfer.png",
+    "11_species.png",
+    "12_rival.png",
+    "13_log.png",
+    "14_adapt.png",
+    "15_defense.png",
+    "16_battle.png",
+    "17_adapted.png",
+    "18_result.png",
+    "20_cold.png",
+    "21_council_leader.png",
+    "23_council_crew.png",
+    "24_council_physics.png",
+    "25_council_launch.png",
+    "26_d20_serendipity.png",
+    "27_battle_cutscene.png",
+    "30_ground_zero.png",
+    "31_shockwave.png",
+    "32_starbase.png",
+    "33_stratagem.png",
+    "34_sectors.png",
+    "35_farwatch.png",
+    "36_lucasta.png",
+    "37_flightdeck.png",
+    "38_hologram.png",
+    "39_stray.png"
+  ],
+  "outputs": [
+    {
+      "file": "ColdReturn_Title - ItchSize 630 x 500.jpg",
+      "sources": [
+        "01_title.png"
+      ],
+      "width": 630,
+      "height": 500,
+      "bytes": 128221,
+      "limit": 3000000,
+      "sha256": "92c188690b060d241607801e158043a1b904427e0cac6d861f85eb9542dc5b4d"
+    },
+    {
+      "file": "ColdReturn_Title - GameJolt 1280 x 720.jpg",
+      "sources": [
+        "01_title.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 374623,
+      "limit": 2000000,
+      "sha256": "755488dad2c4fa72a8ca3b8f1b56f6068a12e42eb1ec2d4bd8fa7eaf7f867a17"
+    },
+    {
+      "file": "ColdReturn_Embed - Itch 640 x 360.jpg",
+      "sources": [
+        "01_title.png"
+      ],
+      "width": 640,
+      "height": 360,
+      "bytes": 122824,
+      "limit": 2000000,
+      "sha256": "83b6264669633a8076404a58964e8369ad8b9d8ed5512abd9d82e9ef2e82e56c"
+    },
+    {
+      "file": "ColdReturn_Header - GameJolt 2000 x 500.jpg",
+      "sources": [
+        "02_hero.png"
+      ],
+      "width": 2000,
+      "height": 500,
+      "bytes": 249287,
+      "limit": 2000000,
+      "sha256": "d3ef883b61c703fe541d70f845dbc6f46a7b459ad9806d4ee6c70d079d02e267"
+    },
+    {
+      "file": "ColdReturn_Banner - Itch 960 x 300.jpg",
+      "sources": [
+        "02_hero.png"
+      ],
+      "width": 960,
+      "height": 300,
+      "bytes": 101052,
+      "limit": 2000000,
+      "sha256": "3109fedf2704a5162303120eb458e19eb467c365b8bb278e68983c2cbb7c3631"
+    },
+    {
+      "file": "ColdReturn_Misc01_Title - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "01_title.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 374623,
+      "limit": 2000000,
+      "sha256": "755488dad2c4fa72a8ca3b8f1b56f6068a12e42eb1ec2d4bd8fa7eaf7f867a17"
+    },
+    {
+      "file": "ColdReturn_Misc02_Hero - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "02_hero.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 373795,
+      "limit": 2000000,
+      "sha256": "759ef3a6836309e68395830c8bc8e829ef6a6904e6075065b1213126dc9e7440"
+    },
+    {
+      "file": "ColdReturn_Misc03_Brief - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "03_brief.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 287007,
+      "limit": 2000000,
+      "sha256": "5b68fffe2d7a91f813a6f22f4f363663c5f6c444635f79bb2545d68908b09ef2"
+    },
+    {
+      "file": "ColdReturn_Misc04_Brief - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "04_brief.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 296314,
+      "limit": 2000000,
+      "sha256": "1dcc2a58c6cec2902a452880e9bd3dc5e07aabca6c3c5499f75d044e358aa816"
+    },
+    {
+      "file": "ColdReturn_Misc05_Brief - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "05_brief.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 292741,
+      "limit": 2000000,
+      "sha256": "49deb037c66ad6082cc9f1bc8cc74aad73f907b2487cf195560902b9e4649f83"
+    },
+    {
+      "file": "ColdReturn_Misc06_Brief - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "06_brief.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 296898,
+      "limit": 2000000,
+      "sha256": "d81a6aa7f696dba4d4b8f89044e09e776e8d45f6118c4ae7addff9350600f400"
+    },
+    {
+      "file": "ColdReturn_Misc07_Brief - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "07_brief.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 292837,
+      "limit": 2000000,
+      "sha256": "b942a2a64d89b2fc49ac304a3f4ade1c70ad7437f030b66d5edd29c47c83c8f3"
+    },
+    {
+      "file": "ColdReturn_Misc08_Launch - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "08_launch.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 266559,
+      "limit": 2000000,
+      "sha256": "a960588f5d8dd50d5dd2938659b1c4a2f7bc26214d27266e152445b3f49beadf"
+    },
+    {
+      "file": "ColdReturn_Misc09_Orbit - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "09_orbit.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 268669,
+      "limit": 2000000,
+      "sha256": "8f40262090994d1ac33a579d81e9f4f0f863a3e10db879848684e3b6c4195842"
+    },
+    {
+      "file": "ColdReturn_Misc10_Transfer - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "10_transfer.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 199606,
+      "limit": 2000000,
+      "sha256": "c9c617a99b01e47e4f0713e80ac109919fe2b13cf087b9a6321cea42e2910ea0"
+    },
+    {
+      "file": "ColdReturn_Misc11_Species - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "11_species.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 173524,
+      "limit": 2000000,
+      "sha256": "32552ab83a84b089c42709263c9b6db383217d2d82293f4e93f61d43de510536"
+    },
+    {
+      "file": "ColdReturn_Misc12_Rival - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "12_rival.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 166065,
+      "limit": 2000000,
+      "sha256": "23eb2d5e535af6817e4f1713683e8eaa128fb4288dc5336ae43a4a3f30b124e8"
+    },
+    {
+      "file": "ColdReturn_Misc13_Log - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "13_log.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 176318,
+      "limit": 2000000,
+      "sha256": "51edce1405a5a2a1345d0c3ff84e7d8dd629e07e15717ad29c14006d988a4395"
+    },
+    {
+      "file": "ColdReturn_Misc14_Adapt - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "14_adapt.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 189759,
+      "limit": 2000000,
+      "sha256": "973f003363a65e720b9c5bef8967800151548ac061f30b811da95ab41fa4ec86"
+    },
+    {
+      "file": "ColdReturn_Misc15_Defense - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "15_defense.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 270126,
+      "limit": 2000000,
+      "sha256": "40ea53ab6a27dd7e564090bf255bdebf9c44c9bc4b331617e56cd995508253ca"
+    },
+    {
+      "file": "ColdReturn_Misc16_Battle - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "16_battle.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 256640,
+      "limit": 2000000,
+      "sha256": "fed5e3bcf70d40eefb6c5d7c9ab0a410ba2812ed416b616675d4a339f69ee581"
+    },
+    {
+      "file": "ColdReturn_Misc17_Adapted - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "17_adapted.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 189948,
+      "limit": 2000000,
+      "sha256": "1249f24a8273f95c6e32682abac6f0a3e7355cfe1a99b62cf1a189aa76e4d1c2"
+    },
+    {
+      "file": "ColdReturn_Misc18_Result - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "18_result.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 146786,
+      "limit": 2000000,
+      "sha256": "81280662acca3063684cb0cefdfab14f9801ee8389ca5bc1c31494912c8c6158"
+    },
+    {
+      "file": "ColdReturn_Misc19_Cold - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "20_cold.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 156097,
+      "limit": 2000000,
+      "sha256": "4563282b0af7b24676e97b5887ee13d08d83953edc64fdd0606441de21386f33"
+    },
+    {
+      "file": "ColdReturn_Misc20_CouncilLeader - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "21_council_leader.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 122186,
+      "limit": 2000000,
+      "sha256": "a457dd64cb6bf94f10fe5b2afd67c6a10a24ee3f8a6faa3a7dcb39ecf38f5cfb"
+    },
+    {
+      "file": "ColdReturn_Misc21_CouncilCrew - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "23_council_crew.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 133933,
+      "limit": 2000000,
+      "sha256": "7c47a233a0a5155b3fe375205b50bf789370f80429040350ab5a4042165f264f"
+    },
+    {
+      "file": "ColdReturn_Misc22_CouncilPhysics - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "24_council_physics.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 126199,
+      "limit": 2000000,
+      "sha256": "880edfc18c400973e0b418945c35510f281605c2da389ed5ce198c7d7cc1ad9a"
+    },
+    {
+      "file": "ColdReturn_Misc23_CouncilLaunch - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "25_council_launch.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 131610,
+      "limit": 2000000,
+      "sha256": "a997f0a61101d50dfc739cf6b0e6d7386a9dc77fa1d31f66f6c7240caed086c5"
+    },
+    {
+      "file": "ColdReturn_Misc24_D20Serendipity - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "26_d20_serendipity.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 197525,
+      "limit": 2000000,
+      "sha256": "c5d98ef5ba3441e94b7f312e60c139538d3e7622248a21155e0676271122c39b"
+    },
+    {
+      "file": "ColdReturn_Misc25_BattleCutscene - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "27_battle_cutscene.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 229830,
+      "limit": 2000000,
+      "sha256": "95abbee6b18dcd151a09c5898c74c93ee66f2e67de0f7de0c7d557e2b8a38a85"
+    },
+    {
+      "file": "ColdReturn_Misc26_GroundZero - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "30_ground_zero.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 187897,
+      "limit": 2000000,
+      "sha256": "840919ab8adcf6b35723cbb6fa5bff045b315177c25ceeb6aa2293235d94c254"
+    },
+    {
+      "file": "ColdReturn_Misc27_Shockwave - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "31_shockwave.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 191246,
+      "limit": 2000000,
+      "sha256": "f6d8a214ab15b58216b94058c58b2fc8fbd4d1c7bedbb7597a5da01b8c810bc5"
+    },
+    {
+      "file": "ColdReturn_Misc28_Starbase - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "32_starbase.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 266036,
+      "limit": 2000000,
+      "sha256": "b147dd6557681e62fadc0b99d0284a404b997261e1b149181bff98c90bc7ec6a"
+    },
+    {
+      "file": "ColdReturn_Misc29_Stratagem - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "33_stratagem.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 272932,
+      "limit": 2000000,
+      "sha256": "285528b0f4c8816284f51b7b94c794a454f1e45e7788334d761005308806b778"
+    },
+    {
+      "file": "ColdReturn_Misc30_Sectors - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "34_sectors.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 173502,
+      "limit": 2000000,
+      "sha256": "783f5b2b8d6da8de13a5ce7ec998056ae6b2c71b37fa3319532d14e53c90865f"
+    },
+    {
+      "file": "ColdReturn_Misc31_Farwatch - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "35_farwatch.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 195614,
+      "limit": 2000000,
+      "sha256": "4c6b7e0495eee2daff81ad35d90ebd3e6d1b77e4cb278147a7b9fbf7bfba322a"
+    },
+    {
+      "file": "ColdReturn_Misc32_Lucasta - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "36_lucasta.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 166831,
+      "limit": 2000000,
+      "sha256": "58f57313fa6c705f9883020eecccba3324fe8d81e39c2a1232e7dab5fdf9dfa3"
+    },
+    {
+      "file": "ColdReturn_Misc33_Flightdeck - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "37_flightdeck.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 200376,
+      "limit": 2000000,
+      "sha256": "3bb85984e9cc5a3798db082fa2cef8b034954bd8597d000814a225919c0ec366"
+    },
+    {
+      "file": "ColdReturn_Misc34_Hologram - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "38_hologram.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 198965,
+      "limit": 2000000,
+      "sha256": "98cdce1650458f0f72eaf310d4c1cdc1e3f33ad1f5856620e31344ba5081e455"
+    },
+    {
+      "file": "ColdReturn_Misc35_Stray - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "39_stray.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 157304,
+      "limit": 2000000,
+      "sha256": "ab2513247eca111aebd5419d983fcbcecb5e13e40e9c5ddebb194fbc6b4880da"
+    },
+    {
+      "file": "ColdReturn_Misc36_StrayMoonStaged - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "40_stray_moon_staged.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 160703,
+      "limit": 2000000,
+      "sha256": "bdf3c0a736147b7abb05346c4aaac093a818f292ea6ebad4918e88dd67091260"
+    },
+    {
+      "file": "ColdReturn_Misc37_StrayGiantStaged - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "41_stray_giant_staged.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 162935,
+      "limit": 2000000,
+      "sha256": "c3758f45a18fb3839101ccfb5b06d7b4bc5e29bcc3f988bfbac62e474ef449df"
+    },
+    {
+      "file": "ColdReturn_Misc38_StrayExtinctionStaged - Itch GameJolt 1280 x 720.jpg",
+      "sources": [
+        "42_stray_extinction_staged.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 173821,
+      "limit": 2000000,
+      "sha256": "916ab43c0196d8d6ea3952248edb118a431c4107cbd7e68bf4df691d6a0143a9"
+    },
+    {
+      "file": "ColdReturn_Play01_Launch - Y8 760 x 570.jpg",
+      "sources": [
+        "08_launch.png"
+      ],
+      "width": 760,
+      "height": 570,
+      "bytes": 129459,
+      "limit": 2000000,
+      "sha256": "73b0580c41ebf529afb0c1ad485995d588ef715eee904efadd76af899040b278"
+    },
+    {
+      "file": "ColdReturn_Play01_Launch - Y8 1280 x 720.jpg",
+      "sources": [
+        "08_launch.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 266559,
+      "limit": 5000000,
+      "sha256": "a960588f5d8dd50d5dd2938659b1c4a2f7bc26214d27266e152445b3f49beadf"
+    },
+    {
+      "file": "ColdReturn_Play02_Log - Y8 760 x 570.jpg",
+      "sources": [
+        "13_log.png"
+      ],
+      "width": 760,
+      "height": 570,
+      "bytes": 90549,
+      "limit": 2000000,
+      "sha256": "f190f2a22c1d316b8b193ca56d494011a8888c9ffbd71a5d350754598048c251"
+    },
+    {
+      "file": "ColdReturn_Play02_Log - Y8 1280 x 720.jpg",
+      "sources": [
+        "13_log.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 176318,
+      "limit": 5000000,
+      "sha256": "51edce1405a5a2a1345d0c3ff84e7d8dd629e07e15717ad29c14006d988a4395"
+    },
+    {
+      "file": "ColdReturn_Play03_Cold - Y8 760 x 570.jpg",
+      "sources": [
+        "20_cold.png"
+      ],
+      "width": 760,
+      "height": 570,
+      "bytes": 81365,
+      "limit": 2000000,
+      "sha256": "a7f7ca1c2ff9deccb837206e89b14a545d745fc31c67f33c77bdf2ac6adbcfd7"
+    },
+    {
+      "file": "ColdReturn_Play03_Cold - Y8 1280 x 720.jpg",
+      "sources": [
+        "20_cold.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 156097,
+      "limit": 5000000,
+      "sha256": "4563282b0af7b24676e97b5887ee13d08d83953edc64fdd0606441de21386f33"
+    },
+    {
+      "file": "ColdReturn_Play04_D20Serendipity - Y8 760 x 570.jpg",
+      "sources": [
+        "26_d20_serendipity.png"
+      ],
+      "width": 760,
+      "height": 570,
+      "bytes": 102598,
+      "limit": 2000000,
+      "sha256": "95e12ccdd087f8807deb8d021dc9199e44dac4ccb90a1a1bbb63f55becb37af7"
+    },
+    {
+      "file": "ColdReturn_Play04_D20Serendipity - Y8 1280 x 720.jpg",
+      "sources": [
+        "26_d20_serendipity.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 197525,
+      "limit": 5000000,
+      "sha256": "c5d98ef5ba3441e94b7f312e60c139538d3e7622248a21155e0676271122c39b"
+    },
+    {
+      "file": "ColdReturn_Play05_Sectors - Y8 760 x 570.jpg",
+      "sources": [
+        "34_sectors.png"
+      ],
+      "width": 760,
+      "height": 570,
+      "bytes": 87876,
+      "limit": 2000000,
+      "sha256": "26f93835c5e63b43d5991b021ae2ed3c890450cd1e753a617f9786611369e488"
+    },
+    {
+      "file": "ColdReturn_Play05_Sectors - Y8 1280 x 720.jpg",
+      "sources": [
+        "34_sectors.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 173502,
+      "limit": 5000000,
+      "sha256": "783f5b2b8d6da8de13a5ce7ec998056ae6b2c71b37fa3319532d14e53c90865f"
+    },
+    {
+      "file": "ColdReturn_Play06_Stray - Y8 760 x 570.jpg",
+      "sources": [
+        "39_stray.png"
+      ],
+      "width": 760,
+      "height": 570,
+      "bytes": 82872,
+      "limit": 2000000,
+      "sha256": "2c2362b1ce3a5e8643a4ad9ffa54da281d50fe654208c4da92b00aa11848a26a"
+    },
+    {
+      "file": "ColdReturn_Play06_Stray - Y8 1280 x 720.jpg",
+      "sources": [
+        "39_stray.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 157304,
+      "limit": 5000000,
+      "sha256": "ab2513247eca111aebd5419d983fcbcecb5e13e40e9c5ddebb194fbc6b4880da"
+    },
+    {
+      "file": "ColdReturn_Landscape01_Launch - Y8 1920 x 1080.jpg",
+      "sources": [
+        "08_launch.png"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "bytes": 409488,
+      "limit": 5000000,
+      "sha256": "66701d2df4ab814388f63b82f7d1b30df91f4b276bf73057f1b4c9f90d4a9bdb"
+    },
+    {
+      "file": "ColdReturn_Portrait01_Species - Y8 1080 x 1920.jpg",
+      "sources": [
+        "10_transfer.png",
+        "11_species.png",
+        "12_rival.png"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "bytes": 427359,
+      "limit": 5000000,
+      "sha256": "0d1470a54d28f35080fc28afc71a6e925af22c19542c536b88bf3a7385899761"
+    },
+    {
+      "file": "ColdReturn_Card01_Defense - Y8 760 x 570.jpg",
+      "sources": [
+        "15_defense.png"
+      ],
+      "width": 760,
+      "height": 570,
+      "bytes": 131067,
+      "limit": 2000000,
+      "sha256": "083839c133a834af31f3f03413a22362f36293b32512afd6d14c3264b28e07be"
+    },
+    {
+      "file": "ColdReturn_Landscape02_Result - Y8 1920 x 1080.jpg",
+      "sources": [
+        "18_result.png"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "bytes": 226069,
+      "limit": 5000000,
+      "sha256": "c64d750b794218100274f7a14cc7f23e20656be085e7628f0ca4d12fe583baf3"
+    },
+    {
+      "file": "ColdReturn_Portrait02_CouncilPhysics - Y8 1080 x 1920.jpg",
+      "sources": [
+        "23_council_crew.png",
+        "24_council_physics.png",
+        "25_council_launch.png"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "bytes": 316503,
+      "limit": 5000000,
+      "sha256": "2346ed998dec95fffa4819aa5374d9dae5dc08b9717f50f550e7394c2e522610"
+    },
+    {
+      "file": "ColdReturn_Card02_BattleCutscene - Y8 760 x 570.jpg",
+      "sources": [
+        "27_battle_cutscene.png"
+      ],
+      "width": 760,
+      "height": 570,
+      "bytes": 116719,
+      "limit": 2000000,
+      "sha256": "183c950d9f0fed25dd3d082ab408a505bdbb02fdc69d8984fc50b6c67a82a74a"
+    },
+    {
+      "file": "ColdReturn_Landscape03_Starbase - Y8 1920 x 1080.jpg",
+      "sources": [
+        "32_starbase.png"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "bytes": 410865,
+      "limit": 5000000,
+      "sha256": "57116afe9e35e403ec8c7455e257a96d0bfc2834f0d7477953171daf0b54f09c"
+    },
+    {
+      "file": "ColdReturn_Portrait03_Lucasta - Y8 1080 x 1920.jpg",
+      "sources": [
+        "35_farwatch.png",
+        "36_lucasta.png",
+        "37_flightdeck.png"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "bytes": 446969,
+      "limit": 5000000,
+      "sha256": "a381b09315dd37f055679a18a91974dee55fc6e3689c8f8999baf3e81134dba7"
+    },
+    {
+      "file": "ColdReturn_Card03_Stray - Y8 760 x 570.jpg",
+      "sources": [
+        "39_stray.png"
+      ],
+      "width": 760,
+      "height": 570,
+      "bytes": 82872,
+      "limit": 2000000,
+      "sha256": "2c2362b1ce3a5e8643a4ad9ffa54da281d50fe654208c4da92b00aa11848a26a"
+    }
+  ],
+  "checks": {
+    "dimensions": true,
+    "fileSizes": true,
+    "chroma444": true,
+    "diskParity": true
+  },
+  "edits": "Lanczos resize, blurred frame extensions, three complete frames per portrait."
+}

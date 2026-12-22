@@ -1,0 +1,78 @@
+{
+  "nucleus": {
+    "width": 384,
+    "height": 384
+  },
+  "dust": {
+    "width": 512,
+    "height": 192
+  },
+  "plasma": {
+    "width": 512,
+    "height": 192
+  },
+  "vent": {
+    "width": 512,
+    "height": 192
+  },
+  "coma": {
+    "width": 256,
+    "height": 256
+  },
+  "frost-0": {
+    "width": 156,
+    "height": 137
+  },
+  "frost-1": {
+    "width": 156,
+    "height": 137
+  },
+  "frost-2": {
+    "width": 156,
+    "height": 137
+  },
+  "frost-5": {
+    "width": 156,
+    "height": 137
+  },
+  "survey": {
+    "rate": 44100,
+    "seconds": 0.58,
+    "foley": "squeak"
+  },
+  "vent-open": {
+    "rate": 44100,
+    "seconds": 1.22,
+    "foley": "wind"
+  },
+  "grains": {
+    "rate": 44100,
+    "seconds": 0.39,
+    "foley": "crunch"
+  },
+  "fracture": {
+    "rate": 44100,
+    "seconds": 0.78,
+    "foley": "scrape"
+  },
+  "ion-lock": {
+    "rate": 44100,
+    "seconds": 0.84,
+    "foley": "squeak"
+  },
+  "contact": {
+    "rate": 44100,
+    "seconds": 1.08,
+    "foley": "thump"
+  },
+  "frost": {
+    "rate": 44100,
+    "seconds": 0.84,
+    "foley": "crunch"
+  },
+  "return": {
+    "rate": 44100,
+    "seconds": 1.52,
+    "foley": "wind"
+  }
+}

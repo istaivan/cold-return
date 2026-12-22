@@ -1,0 +1,18 @@
+{
+    "file":  "henryv_3_shakespeare_64kb.mp3",
+    "source_url":  "https://archive.org/download/life_of_king_henry_v_version_2_2306_librivox/henryv_3_shakespeare_64kb.mp3",
+    "archive_org_identifier":  "life_of_king_henry_v_version_2_2306_librivox",
+    "work":  "William Shakespeare, Henry V (version 2)",
+    "section":  "Act III",
+    "reader":  "LibriVox full cast",
+    "librivox_public_domain_statement":  "All LibriVox recordings are in the public domain. The volunteer readers dedicated their readings to the public domain.",
+    "sha256":  "6066a5810444fcbde5bfcd7b0671bdd7501a742d959a6e446560fd8b3a3620e0",
+    "passages":  [
+                     {
+                         "start_s":  null,
+                         "end_s":  null,
+                         "note":  "Inside this section. Start and end seconds were not marked.",
+                         "quote_id":  "q.breach"
+                     }
+                 ]
+}

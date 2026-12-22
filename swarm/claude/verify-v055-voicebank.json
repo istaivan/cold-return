@@ -1,0 +1,65 @@
+{
+ "clips_indexed": 2313,
+ "clips_wanted": 2313,
+ "decoded": 2313,
+ "rendered_from_current_bank": 2313,
+ "per_voice": {
+  "crew": {
+   "clips": 22,
+   "seconds": 104.4,
+   "mean": 4.74
+  },
+  "ice": {
+   "clips": 303,
+   "seconds": 2676.7,
+   "mean": 8.83
+  },
+  "ocean": {
+   "clips": 289,
+   "seconds": 2345.7,
+   "mean": 8.12
+  },
+  "volcanic": {
+   "clips": 289,
+   "seconds": 2741.9,
+   "mean": 9.49
+  },
+  "cloud": {
+   "clips": 289,
+   "seconds": 2492.0,
+   "mean": 8.62
+  },
+  "beast": {
+   "clips": 283,
+   "seconds": 2499.3,
+   "mean": 8.83
+  },
+  "insect": {
+   "clips": 283,
+   "seconds": 2137.9,
+   "mean": 7.55
+  },
+  "avian": {
+   "clips": 283,
+   "seconds": 2205.7,
+   "mean": 7.79
+  },
+  "machine": {
+   "clips": 272,
+   "seconds": 2262.4,
+   "mean": 8.32
+  }
+ },
+ "pack_bytes": {
+  "crew": 397641,
+  "ice": 11887196,
+  "ocean": 9295714,
+  "volcanic": 12017121,
+  "cloud": 10077960,
+  "beast": 10965795,
+  "insect": 8761446,
+  "avian": 8758804,
+  "machine": 8104809
+ },
+ "failures": []
+}

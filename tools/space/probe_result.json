@@ -1,0 +1,19 @@
+{
+  "space": {
+    "ok": true,
+    "planets": 8,
+    "stars": 2,
+    "flights": 2
+  },
+  "fauna": {
+    "ok": true,
+    "backend": "webgl",
+    "lore": {
+      "name": "Bathycorona Ventis",
+      "description": "Abyssal siphonophore-kin raised beside hydrothermal chimneys. They speak in bioluminescent blinks and find dry land a deeply suspicious rumor."
+    }
+  },
+  "errs1": [],
+  "errs2": [],
+  "exception": null
+}

@@ -1,0 +1,10 @@
+COLD RETURN
+A winter war measured in comet flights.
+
+Command a rogue dwarf planet beyond the ice belt. Redirect a snowball toward the inner world. While it travels, build outposts, intercept signals and decide what your descendants will become. Every impact changes the species. Eventually the fleets arrive.
+
+A new star system each campaign, sometimes polar. Twenty-two real comet classes to sight, from sungrazers to interstellar visitors. Every launch opens a War Council: your leader addresses the host in early modern rhetoric, laced with public-domain Shakespeare, Marlowe, Milton and scripture, while the crew counts down the burn. New in v0.56: a Settings panel that switches everything back on, 16 War Council styles, the classic number countdown, eight battle, impact and shockwave styles each, battles where fleets scatter and regroup, and colonies that grow and can retake a fallen homeworld. New in v0.55: land-animal, insect, bird, floater and living-stone species whose ships, starbases and war doctrines match their bodies; starbases and stratagems; 22 planet classes and 12 moon types; a war between stars once both sides hold FTL; ground-zero impacts on the struck terrain, with a visible shockwave; and speeches read ahead and inflected for emphasis. Mouse or touch controls, Space to pause, 1–4 to change speed. Start with Scan, choose your payload, then Launch. Use Next contact to cross the centuries.
+
+New in v0.58: stray comets. The white wanderers in your sky belong to no one, until one turns inward. Moons crater or shatter into rings, gas giants scar, starbases break apart, fleets are caught in the debris, and very rarely a world is split in half or burns from pole to pole and goes dark. Most systems are quiet; a young one can be a shooting gallery.
+
+Winter GenJam 2026 • Theme “snowball” • AI-assisted browser game by Douglas P. Stoothoff. Includes previously released instrumentals, public-domain MIDI editions, Phaser, Three.js and DPS tooling. Orbital estimates serve the strategy game. Biology and battle effects are fictional. No prize eligibility claimed.

@@ -1,0 +1,13 @@
+FAILED
+module=ColdReturn
+engine=5.8
+rc=3762504530
+result=Failed
+duration_s=50.06
+command=C:\Program Files\Epic Games\UE_5.8\Engine\Build\BatchFiles\Build.bat ColdReturnEditor Win64 Development -Project=D:\Dps Phaser Projects\Snowball Winter GenJam 2026 12-21-2026\ue5\ColdReturn.uproject -WaitMutex -NoUBA -MaxParallelActions=2
+dll=D:\Dps Phaser Projects\Snowball Winter GenJam 2026 12-21-2026\ue5\Binaries\Win64\UnrealEditor-ColdReturn.dll
+dll_bytes=0
+dll_sha256=
+dll_mtime=
+kernel=ue5/Source/ColdReturn/Private/orbit_kernel.c (byte-identical copy of tools/wasm/orbit_kernel.c; sha256=15b4f2af5a5e7f7e4fced20b2ed26094fcb56ed56b5f802ddb2ee79e3cde039b)
+checked=2026-12-21T07:08:18
